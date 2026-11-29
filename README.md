@@ -1,26 +1,28 @@
 # Bracketmaker
 
-Bracketmaker crea torneos de eliminación directa, registra ganadores y prepara issues de Jira. Una cuenta puede generar una llave con una lista propia o publicar un torneo para que los jugadores se inscriban. El motor sortea la siembra a partir de los participantes reales y calcula las rondas y los BYEs. Se requieren al menos 3 participantes distintos para iniciar.
+Bracketmaker es una app para armar torneos de eliminación directa, ir anotando quién gana cada cruce y dejar listos los tickets en Jira sin tener que hacerlo a mano. Con tu cuenta puedes generar una llave al instante pegando tu propia lista, o abrir un torneo público para que la gente se vaya inscribiendo sola. El motor se encarga de sortear la siembra con los jugadores reales y calcular cuántas rondas y pases directos (`BYEs`) hacen falta. Eso sí, necesitas al menos 3 personas distintas para arrancar.
 
-## Arquitectura
+## Cómo está armado por dentro
 
-| Capa | Responsabilidad |
+Para que todo estuviera ordenado y fácil de mantener, dividí el proyecto en capas bien separadas:
+
+| Capa | De qué se encarga |
 | --- | --- |
-| Vue 3, Vue Router y Tailwind | Listado, formulario con cantidad editable y generación de nombres, detalle de la llave y panel de skills. Las vistas reutilizan los patrones del export de Stitch y se adaptan a pantallas móviles, tabletas y escritorio. |
-| `api/index.py` y `api/routers/` | Entrada ASGI, configuración CORS, contratos REST y documentación interactiva. |
-| `api/models/` | Validación y contratos Pydantic para torneos, partidos, resultados y trazas. |
-| `api/services/` | Operaciones de torneos, cuentas, motor de llaves, ejecución de skills y adaptador Jira REST v3. |
-| `api/core/` | Configuración de Pydantic Settings y adaptadores de SQLite y Supabase. |
-| `api/mcp_server.py` | Adaptador del SDK oficial de MCP que expone las mismas operaciones de análisis del agente. |
-| `supabase_schema.sql` | Tablas, permisos, RLS y función transaccional de escritura. |
+| Vue 3, Vue Router y Tailwind | Toda la parte visual: el listado, el formulario para elegir cuántos jugadores entran y autogenerar nombres, el árbol de llaves y el panel de las skills. Reutilicé las pantallas base que saqué de Stitch y las adapté para que se vean bien tanto en celular como en compu. |
+| `api/index.py` y `api/routers/` | La entrada principal en FastAPI, los permisos CORS, los endpoints REST y la documentación interactiva. |
+| `api/models/` | Los esquemas con Pydantic para validar que los datos de torneos, partidos, ganadores y trazas no lleguen rotos. |
+| `api/services/` | El corazón del proyecto: la lógica de los torneos, las cuentas, el algoritmo matemático de las llaves, el lector de skills y la conexión con la API REST v3 de Jira. |
+| `api/core/` | La lectura de variables de entorno con Pydantic Settings y los conectores para guardar datos en SQLite (en local) o en Supabase (en producción). |
+| `api/mcp_server.py` | El servidor montado con el SDK oficial de MCP que expone las mismas herramientas de simulación y auditoría del agente. |
+| `supabase_schema.sql` | El script con las tablas, permisos, políticas RLS y la función transaccional para guardar todo en la base de datos. |
 
-El cliente consume rutas relativas a `/api`. Vite reenvía esas rutas a FastAPI en desarrollo. En Vercel, la función Python atiende `/api` y el compilado de Vue atiende las rutas de la SPA.
+El frontend hace peticiones a rutas relativas bajo `/api`. Cuando trabajas en local, Vite redirige esas llamadas directo a FastAPI; ya subido en Vercel, una función serverless de Python atiende `/api` mientras que el compilado de Vue se encarga de todas las vistas de la web.
 
-La migración de Stitch se puede comparar con el [formulario original](stitch_bracketmaker_tournament_dashboard/bracketmaker_create_tournament/code.html) y la [vista original de la llave](stitch_bracketmaker_tournament_dashboard/bracketmaker_bracket_view/code.html). En Vue, `TournamentCreate.vue` reemplaza el formulario estático, `BracketTree.vue` conecta los partidos y `TournamentDetail.vue` incorpora los BYEs, el avance de ganadores y el panel del agente.
+Si quieres comparar cómo quedó la migración desde el diseño inicial de Stitch, ahí siguen el [formulario original](stitch_bracketmaker_tournament_dashboard/bracketmaker_create_tournament/code.html) y la [vista original de la llave](stitch_bracketmaker_tournament_dashboard/bracketmaker_bracket_view/code.html). En Vue, `TournamentCreate.vue` tomó el lugar del formulario estático, `BracketTree.vue` dibuja las conexiones entre partidos y `TournamentDetail.vue` le sumó la lógica de los BYEs, el avance de ganadores y el panel del agente.
 
-### Cómo se construye la llave
+### La matemática detrás de las llaves
 
-Tras normalizar nombres y eliminar duplicados, se sortea el orden de siembra y se guarda en `participants`. Para N participantes, P es la menor potencia de dos mayor o igual que N. La llave contiene P − 1 nodos y P − N pases directos en la primera ronda. Para ocho plazas, el orden reflejado de semillas es `1, 8, 4, 5, 2, 7, 3, 6`. Cada BYE tiene ganador automático. Un partido posterior pasa de `pending` a `ready` cuando dispone de ambos ganadores de origen. La interfaz destaca cada victoria registrada y muestra el nombre del campeón a la derecha de la final.
+Primero se limpian los nombres y se quitan repetidos; luego se sortea el orden de entrada y se guarda en `participants`. Si tienes $N$ jugadores, buscamos $P$, que es la potencia de 2 más cercana hacia arriba. En total la llave tendrá $P - 1$ partidos (nodos) y repartirá $P - N$ pases directos (`BYEs`) en la primera ronda. Por ejemplo, si hay 8 plazas, los cruces siguen el orden clásico reflejado: `1, 8, 4, 5, 2, 7, 3, 6`. Todo partido con `BYE` avanza a su jugador automáticamente, y los cruces de las rondas siguientes pasan de `pending` a `ready` en cuanto tienen a sus dos rivales definidos. En la pantalla se van marcando los ganadores y al final de la llave aparece el nombre del campeón.
 
 | Participantes | Plazas | BYEs | Partidos iniciales listos | Nodos totales |
 | ---: | ---: | ---: | ---: | ---: |
@@ -33,133 +35,133 @@ Tras normalizar nombres y eliminar duplicados, se sortea el orden de siembra y s
 | 10 | 16 | 6 | 2 | 15 |
 | 16 | 16 | 0 | 8 | 15 |
 
-Cada escritura posterior comprueba la revisión del torneo. Para corregir un resultado, selecciona al otro jugador en la tarjeta del partido. Bracketmaker recalcula los enfrentamientos posteriores y borra los resultados de aquellos cuyos participantes cambiaron. Las rondas vuelven a habilitarse cuando conocen a ambos jugadores. Volver a enviar el mismo ganador es idempotente.
+Cada vez que se guarda un resultado, el sistema revisa la revisión actual del torneo para que nadie pise datos viejos. Si te equivocaste al marcar quién ganó, solo tienes que hacer clic en el otro jugador dentro de la tarjeta del partido: Bracketmaker recalcula toda la rama hacia adelante y limpia los resultados de los cruces siguientes que dependían de ese cambio. Si vuelves a mandar al mismo ganador, la operación es idempotente y no rompe nada.
 
-## Ejecutar en local
+## Cómo correrlo en tu compu
 
-Requisitos de referencia: Python 3.12, Node.js 22 o superior y npm. Ejecuta estos comandos desde la raíz. Si ya existe `.env`, conserva sus valores.
+Necesitas tener instalado Python 3.12, Node.js 22 (o más reciente) y npm. Abre una terminal en la raíz del proyecto y corre esto (si ya tienes tu `.env` armado, no te lo va a sobrescribir):
 
 ```powershell
 if (!(Test-Path .env)) { Copy-Item .env.example .env }
 python -m venv .venv
 .\.venv\Scripts\python -m pip install -r requirements.txt
 .\.venv\Scripts\python -m uvicorn api.index:app --reload
+
 ```
 
-En una segunda terminal:
+Abre una segunda terminal para levantar el frontend:
 
 ```powershell
 npm --prefix frontend ci
 npm --prefix frontend run dev
+
 ```
 
-Abre [la portada local](http://localhost:5173), [el dashboard de torneos](http://localhost:5173/torneos), [Swagger](http://127.0.0.1:8000/api/docs) o [ReDoc](http://127.0.0.1:8000/api/redoc). Al registrarte o iniciar sesión, el dashboard es el destino por defecto. Si abriste un torneo antes de identificarte, Bracketmaker te devuelve a ese torneo. Para comprobar el estado, consulta `GET /api/health`. En modo local, `LOCAL_DB` define el archivo SQLite e inicia con `.bracketmaker.sqlite3`.
+Con ambos corriendo, ya puedes entrar a [la portada local](http://localhost:5173), ir directo al [dashboard de torneos](http://localhost:5173/torneos) o curiosear la documentación de la API en [Swagger](http://127.0.0.1:8000/api/docs) y [ReDoc](http://127.0.0.1:8000/api/redoc). Cuando inicias sesión o te registras, la app te lleva directo al dashboard (o te devuelve al torneo que estabas viendo antes de loguearte). Si quieres ver rápido si el backend responde, entra a `GET /api/health`. En local, la variable `LOCAL_DB` crea y usa el archivo SQLite `.bracketmaker.sqlite3`.
 
-En **Crear torneo**, indica la cantidad y usa **Generar nombres** para rellenar la lista con `Jugador 1`, `Jugador 2` y los siguientes. Puedes sustituirlos o pegar tu propia lista con un nombre por línea. El selector **Claro / Oscuro** usa la preferencia del sistema en la primera visita y conserva la elección en el navegador. En pantallas pequeñas, usa los botones de ronda para desplazarte por la llave.
+Dentro de **Crear torneo**, solo pon cuántos jugadores son y dale a **Generar nombres** si quieres rellenar rápido con `Jugador 1`, `Jugador 2`, etc., o pega tu propia lista poniendo un nombre por línea. Arriba tienes un botón de **Claro / Oscuro** que detecta el tema de tu compu la primera vez y luego recuerda tu elección. Si lo abres desde el teléfono, aparecen unos botones por ronda para moverte cómodo por la llave.
 
-### Cuentas e inscripción pública
+### Cuentas e inscripción abierta
 
-La autenticación usa un nombre de usuario de 3 a 24 letras sin tildes, números o guiones bajos, y una contraseña de al menos 8 caracteres. Los nombres de usuario se guardan en minúsculas. FastAPI crea la cuenta con un alias interno confirmado en Supabase Auth y abre la sesión en el mismo formulario. El alta no pide correo ni usa SMTP. Configura `SUPABASE_URL`, `SUPABASE_KEY` y `SUPABASE_SECRET_KEY` en el servidor, incluso si guardas los torneos en SQLite. Las cuentas previas registradas con un correo real no se convierten automáticamente en usuarios de este flujo. [Alta de usuarios desde servidor](https://supabase.com/docs/reference/javascript/auth-admin-createuser)
+Para no complicar el registro pidiendo correos ni configurando servidores SMTP, el sistema usa un nombre de usuario (entre 3 y 24 letras minúsculas, sin tildes, números ni guiones bajos) y una contraseña de mínimo 8 caracteres. Por detrás, FastAPI genera un alias interno ya confirmado en Supabase Auth y te inicia sesión en el acto. Para que esto funcione debes tener configuradas `SUPABASE_URL`, `SUPABASE_KEY` y `SUPABASE_SECRET_KEY` en el servidor, incluso si guardas los torneos en SQLite. Las cuentas viejas creadas con correos reales no se migran solas a este formato ([documentación de alta en Supabase](https://supabase.com/docs/reference/javascript/auth-admin-createuser)).
 
-1. Inicia sesión y elige **Inscripción pública** en **Crear torneo**. Indica el cupo y pulsa **Publicar torneo**.
-2. Comparte el enlace. Cada cuenta ocupa una plaza con su nombre de usuario al pulsar **Inscribirme**. Puede revocar su inscripción mientras el torneo esté abierto.
-3. Cuando haya por lo menos tres jugadores, el organizador puede pulsar **Iniciar torneo**, aunque queden vacantes. La operación cierra el registro y genera la llave en una sola revisión.
+1. Inicia sesión, entra a **Crear torneo**, marca **Inscripción pública**, define el límite de cupos y dale a **Publicar torneo**.
+2. Pasa el link a los demás; cada quien entra con su cuenta y ocupa un lugar con su nombre de usuario al darle a **Inscribirme** (y puede salirse mientras siga abierto).
+3. En cuanto haya al menos tres inscritos, como organizador puedes darle a **Iniciar torneo** aunque no se hayan llenado todos los cupos. Ahí se cierra el registro y se sortea la llave de una vez.
 
-En **Perfil**, cada cuenta puede cambiar su nombre de usuario único y subir, reemplazar o retirar su foto. El nombre nuevo se usa para iniciar sesión y para próximas inscripciones. Las llaves conservan los nombres inscritos y muestran la foto actual de la cuenta vinculada. FastAPI convierte las fotos a miniaturas WebP y usa el bucket privado `bracketmaker-avatars` de Supabase Storage. La API solo acepta una foto JPG, PNG o WebP de hasta 4 MB y sirve las miniaturas para el perfil y las llaves.
+En la vista de **Perfil** cada usuario puede cambiar su nombre único o subir, cambiar y borrar su foto. FastAPI convierte la imagen a una miniatura ligera en WebP y la guarda en el bucket privado `bracketmaker-avatars` de Supabase Storage (acepta JPG, PNG o WebP de hasta 4 MB). Las llaves ya creadas mantienen el nombre con el que te inscribiste, pero muestran siempre tu foto actualizada.
 
-Solo el organizador puede iniciar el torneo, registrar o corregir ganadores y usar la sincronización manual con Jira. El público puede consultar la llave. Los torneos anteriores se conservan. Para administrar los que se crearon antes de las cuentas, asigna el UUID del organizador que aparece en **Authentication → Users** a `LEGACY_TOURNAMENT_OWNER_ID` y reinicia FastAPI.
+Solo quien creó el torneo puede arrancarlo, anotar o corregir ganadores y lanzar la sincronización manual con Jira; cualquier otra persona puede entrar a ver cómo va la llave. Si tienes torneos viejos creados antes de meter el sistema de cuentas, puedes tomar el UUID del organizador en **Authentication → Users** de Supabase, pegarlo en `LEGACY_TOURNAMENT_OWNER_ID` y reiniciar FastAPI para tomar el control.
 
-Deja ambas terminales abiertas. Si la interfaz indica que FastAPI no está disponible en el puerto 8000, inicia Uvicorn desde la raíz y comprueba que `/api/health` responde antes de recargar la página. Reinicia Uvicorn después de editar `.env`.
+Recuerda dejar las dos terminales abiertas mientras lo usas (y reiniciar Uvicorn cada vez que toques el `.env`).
 
-Para ejecutar la suite y compilar la SPA:
+Si quieres correr las pruebas automáticas y generar el build de producción del frontend:
 
 ```powershell
 .\.venv\Scripts\python -m unittest discover -s tests -v
 npm --prefix frontend run build
+
 ```
 
-### Activar Supabase
+### Conectar Supabase
 
-1. Ejecuta [supabase_schema.sql](supabase_schema.sql) en el SQL Editor del proyecto.
-2. Guarda `SUPABASE_URL` y una clave de servidor en `SUPABASE_SECRET_KEY`. Admite una clave secreta de Supabase o la clave heredada `service_role`. La variable `SUPABASE_KEY` conserva la clave publicable para la configuración del proyecto. Las tablas y la RPC están reservadas al servidor.
-3. Cambia `STORAGE_MODE=supabase` y reinicia FastAPI. Crea un torneo nuevo y comprueba que aparece tras reiniciar. Los torneos existentes en SQLite requieren una migración de datos independiente.
+1. Copia el contenido de [supabase_schema.sql](https://www.google.com/search?q=supabase_schema.sql) y córrelo en el SQL Editor de tu proyecto en Supabase.
+2. En tu `.env`, pon tu `SUPABASE_URL` y una clave de servidor en `SUPABASE_SECRET_KEY` (sirve tanto la nueva secret key como la clásica `service_role`), dejando en `SUPABASE_KEY` la clave publicable. Todas las tablas y funciones RPC quedan protegidas para que solo el servidor pueda tocarlas.
+3. Cambia `STORAGE_MODE=supabase` y reinicia FastAPI. A partir de ahí todo lo que crees se guarda en la nube (los datos viejos de SQLite no se pasan solos).
 
-El adaptador usa PostgREST. `save_managed_bracket` guarda el cupo, el registro y la llave en una transacción. Sin el esquema o la configuración de servidor, la API devuelve HTTP 503. [RLS en Supabase](https://supabase.com/docs/guides/database/postgres/row-level-security)
+El backend habla con Supabase mediante PostgREST y usa la función `save_managed_bracket` para guardar cupos, inscripciones y partidos en una sola transacción atomizada. Además, si la llave es enorme y PostgREST pagina los resultados, FastAPI se encarga de juntar todas las páginas y validar la revisión para que no se crucen escrituras ([guía de RLS en Supabase](https://supabase.com/docs/guides/database/postgres/row-level-security)). Si ya habías corrido una versión vieja del SQL, vuelve a ejecutar el script actual; está preparado para conservar tus datos y añadir las columnas de propietarios y cupos sin borrar nada.
 
-Si ya ejecutaste un esquema anterior, vuelve a ejecutar el archivo actualizado antes de crear o publicar torneos con cuentas. El script conserva los datos e incorpora el propietario, el cupo y las inscripciones. El backend pagina los partidos cuando PostgREST recorta una llave grande y comprueba la revisión para evitar mezclar resultados de distintas escrituras.
+### Conectar Jira
 
-### Activar Jira
+Para activar Jira, llena `JIRA_URL`, `JIRA_EMAIL`, `JIRA_PROJECT_KEY`, `JIRA_API_TOKEN` y `JIRA_WRITE_KEY` en el backend. Esta última es una llave de seguridad extra inventada para Bracketmaker (la generas rápido con `python -c "import secrets; print(secrets.token_urlsafe(32))"`). Cuando vas a sincronizar desde la web, la escribes en el formulario, el navegador la manda en la cabecera `X-Jira-Write-Key` y borra el campo al terminar; el token real de Atlassian nunca sale de FastAPI.
 
-Configura `JIRA_URL`, `JIRA_EMAIL`, `JIRA_PROJECT_KEY`, `JIRA_API_TOKEN` y `JIRA_WRITE_KEY` en el backend. La última es una clave privada propia de Bracketmaker. Puedes generarla con `python -c "import secrets; print(secrets.token_urlsafe(32))"` y guardarla localmente. El operador la introduce en el panel, que la transmite como `X-Jira-Write-Key` y limpia el campo tras ejecutar la acción. El token de Atlassian se usa únicamente desde FastAPI.
+La cuenta de Jira que uses necesita permisos para crear issues (por defecto crea tareas de tipo `Task` con las prioridades que dicen las skills, aunque puedes ajustarlo en `JIRA_ISSUE_TYPE`). La conexión usa Basic Auth contra la API REST v3 de Jira Cloud ([docs de autenticación](https://developer.atlassian.com/cloud/jira/platform/basic-auth-for-rest-apis/) · [docs de issues v3](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issues/)).
 
-Si el panel indica que la clave de Bracketmaker es incorrecta, copia el valor de `JIRA_WRITE_KEY` en el campo **Clave de Bracketmaker**. Tras actualizar cualquiera de los valores de Jira en `.env`, reinicia FastAPI.
+Si prendes `JIRA_AUTO_SYNC=true`, FastAPI sincroniza los partidos automáticamente cada vez que creas un torneo o actualizas un ganador. Cuando lo subas a Vercel, también tienes que poner en `JIRA_AUTO_SYNC_OWNER_IDS` una lista JSON con los UUID de los organizadores autorizados (sacados de **Authentication → Users** en Supabase); si la dejas vacía, la automatización queda apagada por seguridad. Para las pruebas y la demo usamos `JIRA_PROJECT_KEY=KAN`.
 
-La cuenta necesita permiso para crear issues. Por defecto se solicita el tipo `Task` y las prioridades declaradas en la skill. Si el proyecto usa otros nombres, cambia `JIRA_ISSUE_TYPE` y los metadatos de la skill. La integración utiliza autenticación básica para el endpoint del sitio Jira Cloud con tokens compatibles con esa URL. [Autenticación de Jira](https://developer.atlassian.com/cloud/jira/platform/basic-auth-for-rest-apis/) · [REST v3 de issues](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issues/)
+La sincronización corre justo después de guardar la llave, y si un partido ya tenía ticket en Jira, la cuenta también necesita permiso de edición para actualizarle el ganador. Por cada envío manual la API hace hasta cuatro intentos y marca el partido antes de llamar a Atlassian; si se corta la conexión a mitad de camino, busca el ticket usando la etiqueta única `bm-<uuid-del-torneo>-<id-del-partido>` y deja el estado en `review` o `sending` para evitar crear tickets duplicados.
 
-Activa `JIRA_AUTO_SYNC=true` para sincronizar desde FastAPI al crear torneos o registrar y corregir resultados. En Vercel, configura también `JIRA_AUTO_SYNC_OWNER_IDS` con un arreglo JSON de UUID autorizados, obtenidos en **Supabase → Authentication → Users**. Una lista vacía desactiva la automatización en Vercel. La API y la vista de detalle informan si el torneo está habilitado para sincronización automática. Usa `JIRA_PROJECT_KEY=KAN` para la demostración.
+## Cómo funcionan las Agent Skills
 
-La sincronización automática se ejecuta después de guardar la llave. Si un partido ya tiene un issue, la cuenta también necesita permiso de edición para actualizar su enfrentamiento o ganador. El formulario manual permite reintentar envíos desde la cuenta propietaria. Los torneos existentes se revisan cuando se registre su siguiente resultado. Las tareas en segundo plano están sujetas a la duración de la función de Vercel.
+Cada vez que se ejecuta una acción, FastAPI lee y valida en vivo el encabezado YAML de los archivos `SKILL.md` (siguiendo la [especificación de Agent Skills](https://agentskills.io/specification)). Esos metadatos no son decorativos: cambian cómo se comporta el código en tiempo real, mientras que el resto del Markdown y los archivos en `references/` documentan las reglas y casos borde.
 
-Cada solicitud manual intenta hasta cuatro envíos. La API reserva cada partido antes de llamar a Jira y guarda la clave creada. Ante un rechazo explícito se puede corregir la configuración y reintentar. Ante una creación incierta o una interrupción durante el envío, busca el issue por la etiqueta única `bm-<uuid-del-torneo>-<id-del-partido>`. El MVP conserva los estados `review` o `sending` para evitar crear un duplicado. La reconciliación de esos estados es manual.
-
-## Agent Skills
-
-FastAPI lee y valida el frontmatter YAML de los archivos `SKILL.md` al ejecutarlos. Los metadatos declaran reglas que el código interpreta en tiempo de ejecución. El cuerpo Markdown y los archivos de `references/` documentan el procedimiento, los casos esperados y la recuperación de envíos inciertos. [Especificación de Agent Skills](https://agentskills.io/specification)
-
-| Skill | Cuándo se ejecuta | Regla observable |
+| Skill | Cuándo entra en acción | Qué cambia en el comportamiento |
 | --- | --- | --- |
-| [bracket-architect](.github/skills/bracket-architect/SKILL.md) | Creación del torneo y cada acción del agente | `deduplicate` controla si se conservan los primeros nombres normalizados o se rechazan duplicados. `seeding` controla la siembra para torneos nuevos. La auditoría compara la apertura con el orden de siembra guardado. |
-| [jira-sync-coordinator](.github/skills/jira-sync-coordinator/SKILL.md) | `preview`, `sync` y sincronización automática | `label` y las prioridades por fase cambian los campos emitidos. La sincronización crea issues para enfrentamientos activos y reutiliza sus claves si cambia un resultado. |
+| [bracket-architect](https://www.google.com/search?q=.github/skills/bracket-architect/SKILL.md) | Al crear un torneo y en cada llamada al agente | `deduplicate` decide si limpia nombres repetidos o si rechaza la petición; `seeding` controla cómo se arma la siembra inicial, y en las auditorías revisa que la apertura coincida con los jugadores guardados. |
+| [jira-sync-coordinator](https://www.google.com/search?q=.github/skills/jira-sync-coordinator/SKILL.md) | En `preview`, `sync` y en la sincronización automática | Define las etiquetas (`label`) y las prioridades según la ronda. Filtra los `BYEs` para no crear basura en Jira y reutiliza la clave del ticket si solo cambió el ganador. |
 
-El análisis de una llave guardada es reproducible con sus jugadores, su siembra y los metadatos vigentes. `applied_skills` enumera las skills ejecutadas y `agent_trace` contiene sus reglas y resultados. La prueba `test_rules_apply_on_each_request` usa copias temporales de los archivos y comprueba dos efectos. Cambiar `early-priority` de `Medium` a `Low` modifica la prioridad de las propuestas de cuartos. Cambiar `deduplicate` de `"true"` a `"false"` hace que los nombres repetidos se rechacen con HTTP 422.
+Todo análisis de una llave es 100% reproducible. En cada respuesta la API te devuelve `applied_skills` con los nombres de las skills que corrieron y `agent_trace` con el detalle de qué regla aplicó cada una. De hecho, el test `test_rules_apply_on_each_request` modifica copias temporales de estos archivos y verifica que si cambias `early-priority` de `Medium` a `Low`, las propuestas de cuartos cambian de prioridad al instante, y si pasas `deduplicate` a `"false"`, la API empieza a rechazar nombres duplicados con HTTP 422.
 
-### Model Context Protocol
+### Model Context Protocol (MCP)
 
-El servidor MCP usa **Streamable HTTP** y el SDK oficial. El endpoint local es `http://127.0.0.1:8000/api/mcp`. Las herramientas `simular_llave`, `auditar_llave` y `previsualizar_jira` usan la misma lógica que la API REST. Simular no guarda torneos. Auditar y previsualizar operan sobre un torneo público existente. La escritura en Jira se realiza desde la aplicación mediante su API REST, con las autorizaciones descritas arriba. [SDK oficial de MCP](https://github.com/modelcontextprotocol/python-sdk)
+Monté un servidor MCP usando **Streamable HTTP** con el [SDK oficial de Python](https://github.com/modelcontextprotocol/python-sdk), expuesto en `/api/mcp`. Trae tres herramientas de solo lectura (`simular_llave`, `auditar_llave` y `previsualizar_jira`) que reutilizan exactamente el mismo motor de la API REST: `simular_llave` te deja probar cruces sin guardar nada en la base de datos, mientras que las otras dos leen torneos públicos ya creados (la escritura real en Jira se quedó protegida exclusivamente bajo la API REST con su clave de autorización).
 
-Con FastAPI en ejecución, prueba el handshake, el listado de herramientas y dos llamadas reales al protocolo:
+Con FastAPI encendido, puedes correr este script para ver cómo negocia el protocolo, lista las herramientas y ejecuta dos simulaciones reales:
 
 ```powershell
-.\.venv\Scripts\python scripts/demo_mcp.py http://127.0.0.1:8000/api/mcp
+.\.venv\Scripts\python scripts/demo_mcp.py [http://127.0.0.1:8000/api/mcp](http://127.0.0.1:8000/api/mcp)
+
 ```
 
-Extracto de la ejecución local verificada con el cliente oficial. El servidor negoció el protocolo `2025-11-25` y anunció las tres herramientas:
+Esto es lo que devolvió al correrlo en local negociando la versión `2025-11-25` del protocolo:
 
 ```json
 [
   {"participants":6,"size":8,"byes":2,"eligible":2,"priorities":["Medium"]},
   {"participants":8,"size":8,"byes":0,"eligible":4,"priorities":["Medium"]}
 ]
+
 ```
 
-## API y evidencia reproducible
+## Endpoints y pruebas reales
 
-| Método y ruta | Resultado |
+| Método y ruta | Qué hace |
 | --- | --- |
-| `GET /api/health` | Modo de almacenamiento activo. |
-| `POST /api/auth/signup`, `/login`, `/session`, `/logout` | Registro, inicio, recuperación y cierre de sesión mediante cookies HttpOnly. |
-| `POST /api/tournaments` | Genera una llave directa para la cuenta autenticada. |
-| `POST /api/tournaments/publish` | Publica un torneo abierto con cupo máximo. |
-| `GET /api/tournaments` | Torneos registrados. |
-| `GET /api/tournaments/{id}` | Llave persistida o HTTP 404. |
-| `POST /api/tournaments/{id}/registrations` | Inscribe con el usuario autenticado mientras haya plazas. |
-| `DELETE /api/tournaments/{id}/registrations` | Revoca la inscripción propia mientras siga abierta. |
-| `PATCH /api/auth/profile` | Actualiza el nombre de usuario único de la cuenta autenticada. |
-| `PUT /api/auth/profile/avatar` / `DELETE /api/auth/profile/avatar` | Guarda o retira la foto de perfil. |
-| `POST /api/tournaments/{id}/start` | Cierra el registro y sortea la llave con los inscritos. |
-| `PATCH /api/tournaments/{id}/matches/{match_id}/winner` | Registra un ganador y devuelve la llave actualizada. |
-| `POST /api/agent/process` | `inspect` audita, `preview` propone y `sync` envía a Jira si está configurado. |
-| `POST /api/mcp` | Handshake MCP y llamadas a herramientas de solo lectura. |
+| `GET /api/health` | Muestra si estás usando SQLite o Supabase y si Jira automático está activo. |
+| `POST /api/auth/signup`, `/login`, `/session`, `/logout` | Manejo completo de cuentas y sesiones usando cookies HttpOnly. |
+| `POST /api/tournaments` | Crea una llave directa para la cuenta que tienes abierta. |
+| `POST /api/tournaments/publish` | Publica un torneo abierto con un límite de cupos. |
+| `GET /api/tournaments` | Lista los torneos guardados. |
+| `GET /api/tournaments/{id}` | Devuelve todo el detalle y los partidos de un torneo (o 404 si no existe). |
+| `POST /api/tournaments/{id}/registrations` | Te inscribe en un torneo abierto con tu usuario. |
+| `DELETE /api/tournaments/{id}/registrations` | Te saca de la inscripción mientras el torneo no haya empezado. |
+| `PATCH /api/auth/profile` | Cambia tu nombre de usuario único. |
+| `PUT /api/auth/profile/avatar` / `DELETE /api/auth/profile/avatar` | Sube o borra tu foto de perfil. |
+| `POST /api/tournaments/{id}/start` | Cierra las inscripciones y sortea la llave con los que entraron. |
+| `PATCH /api/tournaments/{id}/matches/{match_id}/winner` | Anota un ganador y devuelve la llave recalculada. |
+| `POST /api/agent/process` | Corre el agente en modo `inspect` (auditar), `preview` (simular tickets) o `sync` (mandar a Jira). |
+| `POST /api/mcp` | Endpoint del servidor MCP. |
 
-**Crear con seis participantes**
+**Ejemplo 1: Torneo impar de 6 jugadores**
 
-Los ejemplos muestran un sorteo que coincidió con el orden de inscripción. En cada creación los emparejamientos y los BYEs se asignan a partir del nuevo sorteo.
+*(En estos ejemplos el sorteo coincidió con el orden de lista, pero en cada creación nueva el orden se baraja).*
 
 ```json
 {"name":"Copa de seis","participants":["Ana","Bruno","Carla","Diego","Elena","Fabio"]}
+
 ```
 
-Extracto del HTTP 201 para la primera ronda:
+Lo que responde la API (HTTP 201) para la primera ronda:
 
 ```json
 {
@@ -173,31 +175,35 @@ Extracto del HTTP 201 para la primera ronda:
     {"id":"r1-m4","players":["Carla","Fabio"],"status":"ready","winner":null}
   ]
 }
+
 ```
 
-Pasa `{"winner":"Diego"}` a la ruta de ganadores de `r1-m2`. El nodo `r2-m1` queda listo con Ana y Diego.
+Si mandas `{"winner":"Diego"}` al partido `r1-m2`, automáticamente el cruce `r2-m1` se pone en estado `ready` enfrentando a Ana contra Diego.
 
-**Crear con ocho participantes**
+**Ejemplo 2: Torneo par de 8 jugadores**
 
 ```json
 {"name":"Copa de ocho","participants":["Ana","Bruno","Carla","Diego","Elena","Fabio","Gabriela","Hugo"]}
+
 ```
 
-Extracto del HTTP 201:
+Extracto de la respuesta (HTTP 201, sin BYEs y con los 4 partidos listos):
 
 ```json
 {"name":"Copa de ocho","size":8,"byes":0,"matches":[{"id":"r1-m1","players":["Ana","Hugo"],"status":"ready","winner":null}]}
+
 ```
 
-**Previsualizar y sincronizar**
+**Ejemplo 3: Previsualizar y sincronizar con el Agente**
 
-Sustituye el UUID ilustrativo por el `id` devuelto al crear la Copa de seis y ejecuta la vista previa antes de registrar ganadores.
+Mandando el `id` de la Copa de seis en modo `preview`:
 
 ```json
 {"tournament_id":"5fc9afa5-dc66-4bdc-b5fd-6d499685efa7","action":"preview"}
+
 ```
 
-Extracto de la respuesta:
+La respuesta trae toda la traza de las skills que se aplicaron y los tickets que se crearían (ignorando los 5 nodos que son BYEs o rondas futuras):
 
 ```json
 {
@@ -208,37 +214,60 @@ Extracto de la respuesta:
   ],
   "issues":[{"match_id":"r1-m2","summary":"Copa de seis | Cuartos | Diego vs Elena","priority":"Medium","state":"preview","jira_key":null}]
 }
+
 ```
 
-Con Jira habilitado, cambia la acción a `sync` y envía el encabezado `X-Jira-Write-Key`. Jira recibe un issue con asunto, descripción ADF, prioridad y etiquetas. Un resultado exitoso individual tiene esta forma ilustrativa:
+Si cambias `action` a `sync` y mandas tu `X-Jira-Write-Key`, FastAPI crea los issues reales en Atlassian con formato ADF, prioridad y etiquetas, devolviendo algo así:
 
 ```json
 {"match_id":"r1-m2","summary":"Copa de seis | Cuartos | Diego vs Elena","priority":"Medium","state":"created","jira_key":"DEMO-17"}
+
 ```
 
-Puedes simular una llave con MCP sin credenciales de Jira ni Supabase. Los torneos reales requieren una cuenta. Si faltan credenciales para escribir en Jira, el agente devuelve propuestas con estado `unconfigured`. Swagger muestra los modelos completos.
+Si corres esto sin tener Jira configurado, el agente no se cae; simplemente devuelve las propuestas con estado `unconfigured`.
 
-### Comprobaciones realizadas
+### Pruebas y evidencias en producción
 
-- 15 pruebas de la API con SQLite temporal. Cubren llaves de 4, 5, 6, 7, 8, 10 y 16 jugadores, tamaños hasta 1025, avance, relectura de reglas, paridad entre REST y MCP, permisos del organizador y sincronización automática con Jira simulado.
-- Compilación de Vue y pruebas en Edge de la portada, el dashboard, los formularios móviles, la inscripción y la visualización de la llave.
-- Aplicación repetida del SQL en PostgreSQL embebido. Se comprobó que la escritura inicial funciona, una revisión obsoleta se rechaza y el rol anónimo carece de acceso.
-- Validación del frontmatter de ambas skills. El despliegue auditado de [Bracketmaker](https://final-kodigo.vercel.app/) devolvió HTTP 200 para el dashboard, Swagger y la consulta de torneos en Supabase. Una vista previa pública devolvió las dos skills y sus dos trazas. La verificación del MCP publicado y una escritura real de demostración en `KAN` corresponden al siguiente despliegue.
-- Jira devolvió HTTP 200 para los permisos de creación y edición en `KAN` y confirmó que el tipo de issue configurado está disponible. La revisión del árbol y el historial de Git comprobó que `.env` está excluido. La prueba automatizada de Jira sustituyó el transporte HTTP.
+* **Tests unitarios:** Escribí 15 pruebas automatizadas sobre SQLite temporal que validan llaves de 4, 5, 6, 7, 8, 10 y 16 jugadores (y tamaños hasta 1025), avance de rondas, recarga en vivo de las reglas de los `SKILL.md`, paridad entre REST y MCP, permisos de organizador y sincronización con Jira simulado.
+* **Frontend y base de datos:** Probé el build de Vue en Edge (portada, dashboard, vista móvil, inscripciones y árbol de llaves) y ejecuté el script SQL varias veces en PostgreSQL para confirmar que no rompe datos previos, bloquea escrituras con revisiones viejas y mantiene cerrado el acceso al rol `anon`.
+* **Despliegue real en Vercel:** El 29 de noviembre de 2026 validé [Bracketmaker en producción](https://final-kodigo.vercel.app/) respondiendo HTTP 200 tanto en la web como en Swagger y leyendo torneos reales desde Supabase.
+* **MCP en vivo:** Conecté el cliente oficial de MCP al endpoint público `/api/mcp`, negoció `2025-11-25`, descubrió las tres herramientas y devolvió las simulaciones de 6 jugadores (2 BYEs, 2 tickets) y 8 jugadores (0 BYEs, 4 tickets) con la traza completa de las dos skills.
+* **Seguridad y permisos de Jira:** Validé que `/api/health` reportara `jira_auto_sync: true`, confirmé con la API de Atlassian que mi usuario tenía permisos de creación y edición sobre `KAN`, y audité tanto el árbol como el historial de Git para asegurar que `.env` nunca se subió al repo.
+* **Casos reales en el tablero `KAN`:** En producción se generaron 4 torneos y 32 tickets en `KAN` sin crear ni un solo issue innecesario para los BYEs. En [un torneo masivo de 70 participantes](https://final-kodigo.vercel.app/torneos/bc2e2f43-5cf0-4667-89e0-0708c48ad561), Jira confirmó `KAN-1` y `KAN-2` con sus etiquetas únicas (`r1-m18` y `r1-m26`). Y en la [Copa Kodigo](https://final-kodigo.vercel.app/torneos/fbc5493a-b510-4d4b-9000-337b4f4cb85d) de 6 jugadores, se crearon `KAN-33` para cuartos (`r1-m4`) y `KAN-34` para la semifinal (`r2-m1`).
 
-## Desplegar en Vercel
+#### Prueba de Jira automático en Vercel
 
-1. Importa el repositorio y deja la raíz del proyecto en la raíz del monorepo. `vercel.json` define los builders de Python y Vite, incluye los `SKILL.md` en el empaquetado de la función y aplica el fallback de Vue Router.
-2. Aplica el SQL y configura `STORAGE_MODE=supabase`, `SUPABASE_URL`, `SUPABASE_KEY` y `SUPABASE_SECRET_KEY`. Si se habilita Jira, añade sus variables en el panel de Vercel. Mantén las credenciales fuera del repositorio y de las variables `VITE_*`.
-3. Expón las variables de sistema de Vercel o añade `MCP_ALLOWED_HOSTS=["final-kodigo.vercel.app"]` con el dominio real. Si vas a demostrar Jira automático, configura `JIRA_AUTO_SYNC=true`, su lista de organizadores y las credenciales de `KAN` en **Production**.
-4. Después del despliegue verifica `/api/health`, el registro, la publicación y la inscripción. Ejecuta `scripts/demo_mcp.py` con la URL pública terminada en `/api/mcp`. Para Jira, crea un torneo de seis jugadores con un organizador habilitado y comprueba que las dos primeras propuestas se guardan con claves `KAN-…` y que cada BYE queda excluido.
+El mismo 29 de noviembre de 2026 probé el flujo automático completo con [esta llave de seis jugadores](https://final-kodigo.vercel.app/torneos/e336916d-93bc-451c-ad09-de0cb699c35e). Apenas se creó el torneo, los dos partidos activos de primera ronda ya tenían sus tickets listos en Jira ([KAN-35](https://maurchafu10.atlassian.net/browse/KAN-35) y [KAN-36](https://maurchafu10.atlassian.net/browse/KAN-36)) con sus etiquetas de ronda e identificador, mientras que los dos BYEs quedaron limpios sin ticket:
 
-[Configuración de proyectos de Vercel](https://vercel.com/docs/project-configuration/vercel-json)
+```json
+{
+  "size": 8,
+  "byes": 2,
+  "jira_auto_sync": true,
+  "matches": [
+    {"id": "r1-m1", "status": "bye", "jira_key": null},
+    {"id": "r1-m2", "status": "ready", "jira_key": "KAN-35"},
+    {"id": "r1-m3", "status": "bye", "jira_key": null},
+    {"id": "r1-m4", "status": "ready", "jira_key": "KAN-36"}
+  ]
+}
 
-## Metodología y uso de IA
+```
 
-La IA se utilizó como herramienta de aceleración y soporte bajo supervisión humana. El responsable del proyecto estableció el alcance del MVP, corrigió los flujos de inscripción y publicación y contrastó la implementación con la rúbrica. Las comprobaciones del código incluyen los casos de BYEs, la relectura de skills, el protocolo MCP y el control de acceso a Jira. El tablero y las credenciales de producción se gestionan por separado del repositorio.
+## Subirlo a Vercel
+
+1. Importa el repositorio en Vercel dejando la raíz del proyecto tal cual está (monorepo). `vercel.json` ya se encarga de compilar Python y Vite, meter los `SKILL.md` dentro de la función serverless y configurar el fallback para Vue Router.
+2. Corre el SQL en Supabase y agrega `STORAGE_MODE=supabase`, `SUPABASE_URL`, `SUPABASE_KEY` y `SUPABASE_SECRET_KEY` en las variables de entorno de Vercel (nunca metas secretos en variables `VITE_*`).
+3. Agrega el dominio en `MCP_ALLOWED_HOSTS=["final-kodigo.vercel.app"]` (o activa las variables de sistema de Vercel). Si quieres usar Jira automático en producción, activa `JIRA_AUTO_SYNC=true`, mete los UUID permitidos en `JIRA_AUTO_SYNC_OWNER_IDS` y pon las credenciales de `KAN`.
+4. Una vez desplegado, entra a `/api/health`, prueba crear cuenta, publicar un torneo e inscribirte, y corre `scripts/demo_mcp.py` apuntando a tu URL pública `/api/mcp`.
+
+[Documentación de vercel.json](https://vercel.com/docs/project-configuration/vercel-json)
+
+## Cómo trabajé con la IA
+
+Durante todo el desarrollo usé herramientas de IA para acelerar la escritura de código y el armado de vistas, pero siempre bajo mi supervisión directa. Yo definí hasta dónde llegaba el alcance del MVP para no salirme de lo pedido, ajusté la lógica de inscripciones y torneos públicos, y fui contrastando cada pieza con los criterios de la rúbrica. También revisé a mano las partes críticas: que el cálculo de BYEs en llaves impares cuadrara, que las skills realmente cambiaran el comportamiento de la API al editarse, que el servidor MCP respondiera bien y que ninguna credencial de Supabase o Jira quedara expuesta en el repositorio.
 
 ## Agradecimientos
 
-Gracias al profesor Ronald Mejía por su paciencia, su dedicación y la claridad con la que explicó a fondo cada tema del curso. Fue muy valioso aprender en sus clases y aplicar ese conocimiento a este proyecto.
+Quiero agradecer especialmente al profesor **Ronald Mejía** por su paciencia, su dedicación y la claridad con la que explicó cada tema a profundidad durante todo el curso. Se notó mucho el empeño en cada clase y fue muy valioso poder aplicar todo lo aprendido en este proyecto.
+
