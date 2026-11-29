@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="web_standard" name="shell-type"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+    @layer base {
+      html, body { margin: 0; padding: 0; }
+      body { overscroll-behavior: none; }
+      main > :first-child { margin-top: 0 !important; }
+      main > :last-child { margin-bottom: 0 !important; }
+    }
+    ::-webkit-scrollbar { display: none; }
+  </style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          fontFamily: {
+            "headline-lg": ["Plus Jakarta Sans"],
+            "stat-display": ["Plus Jakarta Sans"],
+            "label-sm": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "display": ["Plus Jakarta Sans"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "label-lg": ["Plus Jakarta Sans"],
+            "body-sm": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"],
+            "label-md": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"]
+          },
+          fontSize: {
+            "headline-lg": ["32px", { lineHeight: "40px", letterSpacing: "-0.02em", fontWeight: "700" }],
+            "stat-display": ["28px", { lineHeight: "32px", letterSpacing: "-0.02em", fontWeight: "800" }],
+            "label-sm": ["10px", { lineHeight: "14px", letterSpacing: "0.06em", fontWeight: "700" }],
+            "headline-sm": ["16px", { lineHeight: "24px", fontWeight: "600" }],
+            "display": ["48px", { lineHeight: "56px", letterSpacing: "-0.03em", fontWeight: "800" }],
+            "body-lg": ["16px", { lineHeight: "26px", fontWeight: "400" }],
+            "label-lg": ["14px", { lineHeight: "20px", letterSpacing: "0.01em", fontWeight: "600" }],
+            "body-sm": ["12px", { lineHeight: "18px", fontWeight: "400" }],
+            "body-md": ["14px", { lineHeight: "22px", fontWeight: "400" }],
+            "label-md": ["12px", { lineHeight: "16px", letterSpacing: "0.03em", fontWeight: "600" }],
+            "headline-md": ["20px", { lineHeight: "28px", letterSpacing: "-0.01em", fontWeight: "700" }]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-slate-50 font-body-md text-slate-900 antialiased selection:bg-emerald-100 selection:text-emerald-800">
+<!-- Navigation Header -->
+<header class="fixed top-0 w-full z-50 bg-white/95 backdrop-blur-xl border-b border-slate-200/80 shadow-sm">
+<div class="h-16 max-w-7xl mx-auto px-6 lg:px-8 flex items-center justify-between gap-6">
+<div class="flex items-center gap-8">
+<a class="flex items-center gap-2 group" data-path="tournaments" href="#">
+<div class="w-9 h-9 rounded-lg bg-emerald-50 border border-emerald-200 flex items-center justify-center shadow-sm group-hover:bg-emerald-100 transition-all">
+<span class="material-symbols-outlined text-emerald-600 text-[22px]">account_tree</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm uppercase tracking-wider text-slate-900 leading-none">Bracket<span class="text-emerald-600">Maker</span></span>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-slate-500">Esports Ops</span>
+</div>
+</a>
+<nav class="hidden lg:flex items-center gap-1">
+<a class="font-label-lg text-label-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 px-3.5 py-1.5 rounded-lg transition-colors font-medium" data-path="tournaments" href="#">Tournaments</a>
+<a class="font-label-lg text-label-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 px-3.5 py-1.5 rounded-lg transition-colors font-medium" data-path="brackets" href="#">Brackets</a>
+<a class="font-label-lg text-label-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 px-3.5 py-1.5 rounded-lg transition-colors font-medium" data-path="leaderboards" href="#">Leaderboards</a>
+<a class="font-label-lg text-label-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 px-3.5 py-1.5 rounded-lg transition-colors font-medium" data-path="rules-and-tools" href="#">Rules &amp; Tools</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden md:flex items-center w-64">
+<span class="material-symbols-outlined text-slate-400 absolute left-3 pointer-events-none text-[18px]">search</span>
+<input class="w-full bg-slate-100/90 text-slate-900 placeholder:text-slate-400 font-body-sm text-body-sm pl-9 pr-3 py-1.5 rounded-lg border border-slate-200 outline-none focus:bg-white focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all" placeholder="Search matches, brackets..." type="text"/>
+</div>
+<a class="hidden sm:inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-label-lg text-label-lg px-4 py-2 rounded-lg shadow-sm font-semibold transition-all" data-path="create-tournament" href="#">
+<span class="material-symbols-outlined text-[18px]">add</span>Create Tournament
+        </a>
+<div class="flex items-center gap-2 pl-1">
+<button class="w-9 h-9 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-200 flex items-center justify-center text-slate-600 hover:text-slate-900 transition-colors relative" type="button">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-sky-500 shadow-sm"></span>
+</button>
+<a class="flex items-center" data-path="user-profile" href="#">
+<div class="w-8 h-8 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined text-white text-[18px]">person</span>
+</div>
+</a>
+</div>
+</div>
+</div>
+</header>
+<main class="w-full pt-16 bg-slate-50 min-h-screen"><div class="flex flex-col w-full">
+<!-- Interactive Top Action & Status Bar -->
+<section class="w-full bg-surface-container-lowest shadow-sm">
+<div class="max-w-7xl mx-auto px-6 lg:px-8 py-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="flex flex-wrap items-center gap-3">
+<a class="inline-flex items-center gap-1.5 text-primary hover:text-on-primary-fixed-variant font-label-md text-label-md transition-colors group" data-path="tournaments" href="#">
+<span class="material-symbols-outlined text-[18px] group-hover:-translate-x-0.5 transition-transform">arrow_back</span>
+          Back to Tournament Details
+        </a>
+<span class="text-outline-variant font-label-md">/</span>
+<div class="inline-flex items-center gap-2 bg-surface-container px-2.5 py-1 rounded-full">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface">Valorant Champions Invitational • 64-Team Single Elimination</span>
+</div>
+</div>
+<div class="flex items-center gap-3 self-start md:self-auto">
+<div class="inline-flex items-center gap-2 bg-error-container/60 text-on-error-container px-3 py-1 rounded-full shadow-sm">
+<span class="material-symbols-outlined text-[16px] animate-spin" style="animation-duration: 4s;">schedule</span>
+<span class="font-label-sm text-label-sm font-semibold tracking-wide uppercase">Registration Closes in 2h 45m</span>
+</div>
+<div class="hidden sm:inline-flex items-center gap-1.5 bg-surface-container px-2.5 py-1 rounded-lg text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px] text-primary">verified_user</span>
+          Vanguard AC Certified
+        </div>
+</div>
+</div>
+</section>
+<!-- Main Checkout Grid Canvas -->
+<section class="w-full max-w-7xl mx-auto px-6 lg:px-8 py-8">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- LEFT COLUMN: Registration Configuration Form (7 Columns) -->
+<div class="lg:col-span-7 flex flex-col gap-6">
+<!-- Header Callout Title -->
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-primary font-bold">Step 1 of 2 • Squad &amp; Entry Setup</span>
+<h1 class="font-headline-xl text-headline-xl text-on-surface">Confirm Entry &amp; Roster</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Lock your slot in the 64-team seed bracket. Early registrations receive automated seed indexing and bonus tokens.</p>
+</div>
+<!-- Section 1: Captain & Roster Identity -->
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm flex flex-col gap-6">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[24px]">military_tech</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Competitor Dossier</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Your verified esports identity on the BracketMaker network</p>
+</div>
+</div>
+<span class="bg-primary/10 text-primary font-label-sm text-label-sm px-2.5 py-1 rounded-full font-bold uppercase tracking-wider">Captain Verified</span>
+</div>
+<!-- Captain Identity Card Highlight -->
+<div class="bg-surface-container-low rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div class="flex items-center gap-3.5">
+<div class="relative w-12 h-12 rounded-xl overflow-hidden shadow-sm bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Close-up cyberpunk tactical esports avatar with neon teal visor and sleek matte combat helmet for competitive gamer profile, studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBEnAzA0drjmFtYpBOD3GwWifnNwjVknX73bO2t4s5ElutRvKr8wrR5XbwPQcIhaUGs2Mb41_WMVMblGgM4OMD-GZbF9yVhzyU-0V0sOQi8V6yAMcMdDRfFsPC0azRc6fQWpybY_cJVeFC8POSFvTd1hZAfPKpfuXF6v0Vmzbp8TDBzaeyV8ADvjT-eeHz3NTY8eGyRHswHADs2G1ZuHavToIyU3PgE9jA31AblycGj"/>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm text-on-surface">EchoStrike_Val</span>
+<span class="material-symbols-outlined text-primary text-[18px]" title="Identity Verified">verified</span>
+</div>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="bg-surface-container-highest text-on-surface font-label-sm text-label-sm px-2 py-0.5 rounded font-semibold">Immortal 3</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm">Rating: 2,490 RR</span>
+</div>
+</div>
+</div>
+<div class="flex sm:flex-col items-end justify-between sm:justify-center">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Bracket Win Rate</span>
+<span class="font-headline-sm text-headline-sm text-primary font-bold">78.4% (31-9)</span>
+</div>
+</div>
+<!-- Form Fields -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Riot ID Field with Verified Tag -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface font-semibold flex items-center justify-between">
+<span>Riot Game ID / Tagline</span>
+<span class="text-primary font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">check_circle</span> Linked &amp; Synced
+                </span>
+</label>
+<div class="relative">
+<input class="w-full h-11 px-3.5 bg-surface-container-low text-on-surface font-label-md text-label-md rounded-lg focus:outline-none focus:ring-2 focus:ring-primary shadow-none" readonly="" type="text" value="EchoStrike#NA1"/>
+<span class="material-symbols-outlined absolute right-3 top-3 text-primary text-[18px]">lock</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Lobby matchmaker uses this ID for automatic room dispatch.</span>
+</div>
+<!-- Discord Coordinate Handle -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface font-semibold flex items-center justify-between">
+<span>Discord Handle (Match Dispatch)</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm">Required for Ref Callouts</span>
+</label>
+<div class="relative">
+<input class="w-full h-11 px-3.5 bg-surface text-on-surface font-label-md text-label-md rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-primary" id="discordInput" placeholder="e.g. yourhandle" type="text" value="echostrike_official"/>
+<span class="material-symbols-outlined absolute right-3 top-3 text-on-surface-variant text-[18px]">forum</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Server referee sends match room PIN 10m before game.</span>
+</div>
+</div>
+<!-- Squad Roster Type Selector (Toggle) -->
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md text-on-surface font-semibold">Entry Format Selection</label>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Tournament default: 5v5 Squad</span>
+</div>
+<div class="grid grid-cols-2 gap-3 p-1.5 bg-surface-container rounded-xl">
+<button class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-lg bg-surface-container-lowest shadow-sm text-on-surface font-label-md text-label-md font-semibold transition-all" id="teamEntryBtn" type="button">
+<span class="material-symbols-outlined text-[18px] text-primary">groups</span>
+                Full 5-Player Roster
+              </button>
+<button class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-lg text-on-surface-variant hover:text-on-surface font-label-md text-label-md font-medium transition-all" id="soloEntryBtn" type="button">
+<span class="material-symbols-outlined text-[18px]">person_add</span>
+                Solo Free Agent Pool
+              </button>
+</div>
+<!-- Teammate Tag Chips -->
+<div class="flex flex-col gap-2 mt-1" id="rosterChipsSection">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Registered Teammates (4/4 Confirmed)</span>
+<button class="text-primary hover:underline font-label-sm text-label-sm font-semibold" type="button">Edit Roster</button>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+<div class="bg-surface-container-low p-2.5 rounded-lg flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-primary/20 text-primary flex items-center justify-center font-label-sm text-label-sm font-bold">1</div>
+<div class="flex flex-col truncate">
+<span class="font-label-md text-label-md text-on-surface truncate font-semibold">Kaelen_09</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Ascendant 2</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-2.5 rounded-lg flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-primary/20 text-primary flex items-center justify-center font-label-sm text-label-sm font-bold">2</div>
+<div class="flex flex-col truncate">
+<span class="font-label-md text-label-md text-on-surface truncate font-semibold">ViperQueen</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Immortal 1</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-2.5 rounded-lg flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-primary/20 text-primary flex items-center justify-center font-label-sm text-label-sm font-bold">3</div>
+<div class="flex flex-col truncate">
+<span class="font-label-md text-label-md text-on-surface truncate font-semibold">NovaFlash</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Ascendant 3</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-2.5 rounded-lg flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-primary/20 text-primary flex items-center justify-center font-label-sm text-label-sm font-bold">4</div>
+<div class="flex flex-col truncate">
+<span class="font-label-md text-label-md text-on-surface truncate font-semibold">Acro_Sub</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Immortal 2</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Regional Placement & Seeding Form -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface font-semibold">Host Server Cluster</label>
+<div class="relative">
+<select class="w-full h-11 px-3.5 bg-surface text-on-surface font-body-md text-body-md rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-primary appearance-none">
+<option selected="">US-Central (Dallas 18ms avg)</option>
+<option>US-East (N. Virginia 24ms avg)</option>
+<option>US-West (Oregon 32ms avg)</option>
+<option>EU-Central (Frankfurt 88ms)</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-3 text-on-surface-variant pointer-events-none text-[18px]">expand_more</span>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface font-semibold">Past Bracket Achievement</label>
+<div class="relative">
+<select class="w-full h-11 px-3.5 bg-surface text-on-surface font-body-md text-body-md rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-primary appearance-none">
+<option selected="">VCT Premier Contender Stage 2 (Quarterfinalist)</option>
+<option>Open Tourney Winner (Tier 2/3)</option>
+<option>First Time BracketMaker Participant</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-3 text-on-surface-variant pointer-events-none text-[18px]">expand_more</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Section 2: Payment & Entry Method Selection -->
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm flex flex-col gap-5">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[24px]">payments</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Payment &amp; Entry Protocol</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Select an entry route using Web3 tokens or fiat checkout</p>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-primary font-bold">Zero Platform Escrow Fee</span>
+</div>
+<!-- Options Container -->
+<div class="flex flex-col gap-3.5">
+<!-- OPTION A: $BRKT Tokens (RECOMMENDED / HIGHLIGHTED) -->
+<label class="payment-option relative rounded-xl p-4 bg-surface-container-lowest cursor-pointer transition-all shadow-md ring-2 ring-primary flex flex-col gap-3" data-method="tokens">
+<div class="flex items-start justify-between">
+<div class="flex items-start gap-3">
+<div class="mt-0.5">
+<input checked="" class="w-4 h-4 text-primary focus:ring-primary" name="payment_choice" type="radio" value="tokens"/>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">Pay with $BRKT Tokens</span>
+<span class="bg-primary text-on-primary font-label-sm text-label-sm px-2 py-0.5 rounded font-bold uppercase tracking-wider">Recommended</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Instant ledger clearance • Automatic +500 $BRKT rebate into staking vault</p>
+</div>
+</div>
+<div class="text-right">
+<div class="font-headline-md text-headline-md text-primary font-bold">250 $BRKT</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant line-through">$25.00 USD</span>
+</div>
+</div>
+<!-- Connected Wallet Telemetry Banner -->
+<div class="bg-surface-container-low rounded-lg p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">account_balance_wallet</span>
+<span class="font-label-sm text-label-sm text-on-surface font-medium">Connected: <span class="font-label-sm text-label-sm text-on-surface font-bold">0x7F2...9A2</span> (Polygon Mainnet)</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Available Balance:</span>
+<span class="font-label-md text-label-md text-on-surface font-bold">480 $BRKT</span>
+<span class="bg-primary/10 text-primary font-label-sm text-label-sm px-1.5 py-0.5 rounded font-bold">Pass Eligible</span>
+</div>
+</div>
+</label>
+<!-- OPTION B: Credit / Debit / Apple Pay -->
+<label class="payment-option relative rounded-xl p-4 bg-surface-container-low hover:bg-surface-container cursor-pointer transition-all flex flex-col gap-2" data-method="card">
+<div class="flex items-start justify-between">
+<div class="flex items-start gap-3">
+<div class="mt-0.5">
+<input class="w-4 h-4 text-primary focus:ring-primary" name="payment_choice" type="radio" value="card"/>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">Credit / Debit Card or Apple Pay</span>
+<span class="bg-surface-container-highest text-on-surface font-label-sm text-label-sm px-2 py-0.5 rounded">Stripe Secure</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Instant fiat processing. Bonus: Earn +500 $BRKT Battle Tokens upon entry!</p>
+</div>
+</div>
+<div class="text-right">
+<div class="font-headline-md text-headline-md text-on-surface font-bold">$25.00 <span class="font-label-sm text-label-sm text-on-surface-variant font-normal">USD</span></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">+0% processing fee</span>
+</div>
+</div>
+</label>
+<!-- OPTION C: Crypto / Web3 Multi-Chain -->
+<label class="payment-option relative rounded-xl p-4 bg-surface-container-low hover:bg-surface-container cursor-pointer transition-all flex flex-col gap-2" data-method="crypto">
+<div class="flex items-start justify-between">
+<div class="flex items-start gap-3">
+<div class="mt-0.5">
+<input class="w-4 h-4 text-primary focus:ring-primary" name="payment_choice" type="radio" value="crypto"/>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">Direct Web3 Currency</span>
+<span class="bg-surface-container-highest text-on-surface font-label-sm text-label-sm px-2 py-0.5 rounded">USDC / SOL / ETH</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Transfer $25.00 USDC or Solana equivalent with low gas settlement</p>
+</div>
+</div>
+<div class="text-right">
+<div class="font-headline-md text-headline-md text-on-surface font-bold">25.00 USDC</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Direct smart escrow</span>
+</div>
+</div>
+</label>
+</div>
+</div>
+<!-- Section 3: Perks & Token Incentives Strip -->
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">stars</span>
+              Entry Perks &amp; Incentive Structure
+            </h3>
+<span class="font-label-sm text-label-sm text-primary font-bold uppercase tracking-wider">Bracket Rewards</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+<div class="bg-surface-container-low p-3.5 rounded-lg flex flex-col gap-1.5">
+<div class="flex items-center gap-1.5 text-primary">
+<span class="material-symbols-outlined text-[18px]">toll</span>
+<span class="font-label-md text-label-md font-bold">+500 $BRKT Airdrop</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Minted to wallet on verified check-in. Can be used for match betting.</p>
+</div>
+<div class="bg-surface-container-low p-3.5 rounded-lg flex flex-col gap-1.5">
+<div class="flex items-center gap-1.5 text-secondary">
+<span class="material-symbols-outlined text-[18px]">query_stats</span>
+<span class="font-label-md text-label-md font-bold">Staking Access</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Permits squad supporters and roster to pool community staking liquidity.</p>
+</div>
+<div class="bg-surface-container-low p-3.5 rounded-lg flex flex-col gap-1.5">
+<div class="flex items-center gap-1.5 text-tertiary">
+<span class="material-symbols-outlined text-[18px]">trophy</span>
+<span class="font-label-md text-label-md font-bold">Top 8 Prize Share</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Guaranteed minimum 2.5% of total pool ($10,000 GTD) upon reaching Round of 8.</p>
+</div>
+</div>
+</div>
+<!-- Section 4: Rules & Agreements -->
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm flex flex-col gap-4">
+<h3 class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">fact_check</span>
+            Fair Play &amp; Tournament Commitments
+          </h3>
+<div class="flex flex-col gap-3">
+<label class="flex items-start gap-3 cursor-pointer group">
+<input checked="" class="mt-1 w-4 h-4 rounded text-primary focus:ring-primary" id="termsAntiCheat" type="checkbox"/>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-semibold group-hover:text-primary transition-colors">Anti-Cheat Enforcement &amp; Vanguard Monitoring Agreement</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">I certify all 5 roster members have active Riot Vanguard and agree to hardware match inspections upon referee demand. Zero tolerance disqualification rule applies.</span>
+</div>
+</label>
+<label class="flex items-start gap-3 cursor-pointer group">
+<input checked="" class="mt-1 w-4 h-4 rounded text-primary focus:ring-primary" id="termsCheckIn" type="checkbox"/>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-semibold group-hover:text-primary transition-colors">Mandatory 15-Minute Lobby Check-In Protocol</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">I understand captain check-in opens 45 minutes prior to match launch and closes strictly 15 minutes before Round 1. Unchecked slots automatically concede to standby reserves.</span>
+</div>
+</label>
+</div>
+</div>
+</div>
+<!-- RIGHT COLUMN: Sticky Order Summary & Checkout Action (5 Columns) -->
+<div class="lg:col-span-5 flex flex-col gap-6 lg:sticky lg:top-20">
+<!-- Tournament Visual Ticket Pass Card -->
+<div class="bg-surface-container-lowest rounded-xl shadow-md overflow-hidden flex flex-col">
+<!-- Tactical Tournament Header Card Image -->
+<div class="relative h-44 w-full overflow-hidden">
+<div class="w-full h-full bg-cover bg-center" data-alt="High-octane esports tournament stage with glowing holographic brackets, dramatic emerald and teal laser lighting, packed arena crowd and illuminated competition pods, cinematic widescreen view" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuChVNINkNgaIdOc-6o4moO5c_g718tVBigRIEnWDTFAMABRKGllW_MzMvrBZL1eDKL2Fn-BZhxj9516kM6Wat7NSAaMMC-lO_Bz02FiuN-z7-K7aFSNPLQsMs6dzrdDb2T4rrRgIvxO4g7JSMbzRnOUqGUZIambiK5HZxbWV76RzbbRviXL4MP39evQT4RlbPmwMal63z39ryDsgKylPy6UmIr-1qLDYEgW0HMykcK8')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-on-surface via-on-surface/50 to-transparent"></div>
+<div class="absolute top-3 left-3 right-3 flex items-center justify-between">
+<span class="bg-primary/90 text-on-primary font-label-sm text-label-sm px-2.5 py-1 rounded-full font-bold uppercase tracking-wider backdrop-blur-sm">Tier 1 Major</span>
+<span class="bg-surface-container-lowest/90 text-on-surface font-label-sm text-label-sm px-2 py-0.5 rounded font-bold backdrop-blur-sm">Seed #04 Pool</span>
+</div>
+<div class="absolute bottom-3 left-4 right-4 flex flex-col text-surface">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-primary-fixed font-bold">Official Registration Pass</span>
+<h2 class="font-headline-lg text-headline-lg text-on-primary font-bold leading-tight drop-shadow-sm">Valorant Champions Invitational 2025</h2>
+</div>
+</div>
+<!-- Metadata Quick Specs -->
+<div class="p-5 flex flex-col gap-4">
+<div class="grid grid-cols-2 gap-3 pb-4 bg-surface-container-low p-3 rounded-lg">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">calendar_today</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Start Date</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">Oct 26, 2025</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">schedule</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Check-In Opens</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">18:00 EST</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">device_hub</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Bracket System</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">Single Elim (Bo3)</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">emoji_events</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Guaranteed Pool</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">$10,000 USD</span>
+</div>
+</div>
+</div>
+<!-- Fee Accounting Calculation Box -->
+<div class="flex flex-col gap-2.5">
+<div class="flex items-center justify-between font-body-md text-body-md text-on-surface-variant">
+<span>Standard Roster Entry (5 players)</span>
+<span class="text-on-surface font-medium">$25.00 USD</span>
+</div>
+<div class="flex items-center justify-between font-body-md text-body-md text-on-surface-variant">
+<span class="flex items-center gap-1">
+                  Escrow &amp; Anti-Cheat Telemetry
+                  <span class="material-symbols-outlined text-[14px] text-outline" title="Dedicated referee &amp; telemetry overhead">info</span>
+</span>
+<span class="text-on-surface font-medium line-through">$2.50</span>
+</div>
+<div class="flex items-center justify-between font-body-md text-body-md text-primary font-medium">
+<span>Early Bird Waiver Incentive</span>
+<span>-$2.50 (FREE)</span>
+</div>
+<!-- Selected Discount / Token Settlement Line -->
+<div class="flex items-center justify-between font-body-md text-body-md text-primary font-semibold bg-primary/5 px-2 py-1.5 rounded" id="tokenDiscountLine">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">token</span>
+                  $BRKT Settlement Method
+                </span>
+<span>-250 $BRKT</span>
+</div>
+</div>
+<!-- Total Due Visual Section -->
+<div class="pt-3 flex flex-col gap-1">
+<div class="flex items-baseline justify-between">
+<span class="font-label-md text-label-md text-on-surface uppercase tracking-wider font-bold">Total Entry Due</span>
+<div class="text-right">
+<div class="font-display-lg text-display-lg text-primary font-bold leading-none" id="displayTotal">250 $BRKT</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant" id="displayFiatSub">$0.00 USD cash charged</span>
+</div>
+</div>
+<div class="mt-2 bg-surface-container-low p-2.5 rounded-lg flex items-center justify-between" id="walletImpactBox">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Wallet Balance After Entry:</span>
+<span class="font-label-sm text-label-sm font-bold text-on-surface">230 $BRKT Remaining</span>
+</div>
+</div>
+<!-- Immediate Reward Pill Box -->
+<div class="bg-surface-container p-3 rounded-lg flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">redeem</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-primary font-bold uppercase tracking-wider">Instant Roster Reward</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">+500 $BRKT Battle Tokens credited upon confirmation!</span>
+</div>
+</div>
+<!-- Primary Checkout CTA Button -->
+<div class="flex flex-col gap-2.5 pt-2">
+<button class="w-full h-13 py-3.5 bg-primary hover:bg-on-primary-fixed-variant text-on-primary rounded-xl font-headline-sm text-headline-sm font-bold shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer group" id="submitRegistrationBtn" type="button">
+<span class="material-symbols-outlined text-[20px] group-hover:scale-110 transition-transform">lock</span>
+<span id="ctaBtnText">Complete Entry (250 $BRKT)</span>
+</button>
+<div class="flex items-center justify-center gap-1.5 text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-primary text-[14px]">format_image_left</span>
+<span>100% Refundable if withdrawn 1h prior to bracket draw</span>
+</div>
+</div>
+</div>
+<!-- Bracket Draw Telemetry Footer -->
+<div class="bg-surface-container px-5 py-3 flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Live Registered</span>
+<span class="font-label-sm text-label-sm text-on-surface font-bold">54 / 64 Confirmed Slots (84%)</span>
+</div>
+</div>
+<!-- Help / Referee Support Quick Card -->
+<div class="bg-surface-container-lowest rounded-xl p-4 shadow-sm flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">support_agent</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-semibold text-on-surface">Need Registration Help?</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Tournament arbiters active on Discord</span>
+</div>
+</div>
+<a class="font-label-sm text-label-sm text-primary hover:underline font-bold uppercase tracking-wider" href="#">Contact Arbiter</a>
+</div>
+</div>
+</div>
+</section>
+<!-- Interactive JavaScript Script for payment method switching and registration flow -->
+<script>
+    (function initCheckout() {
+      const radioOptions = document.querySelectorAll('input[name="payment_choice"]');
+      const paymentCards = document.querySelectorAll('.payment-option');
+      const ctaBtnText = document.getElementById('ctaBtnText');
+      const displayTotal = document.getElementById('displayTotal');
+      const displayFiatSub = document.getElementById('displayFiatSub');
+      const walletImpactBox = document.getElementById('walletImpactBox');
+      const tokenDiscountLine = document.getElementById('tokenDiscountLine');
+      const teamBtn = document.getElementById('teamEntryBtn');
+      const soloBtn = document.getElementById('soloEntryBtn');
+      const rosterChips = document.getElementById('rosterChipsSection');
+
+      // Entry Format toggle (Team vs Solo)
+      if (teamBtn && soloBtn && rosterChips) {
+        teamBtn.addEventListener('click', () => {
+          teamBtn.className = 'flex items-center justify-center gap-2 py-2.5 px-3 rounded-lg bg-surface-container-lowest shadow-sm text-on-surface font-label-md text-label-md font-semibold transition-all';
+          soloBtn.className = 'flex items-center justify-center gap-2 py-2.5 px-3 rounded-lg text-on-surface-variant hover:text-on-surface font-label-md text-label-md font-medium transition-all';
+          rosterChips.classList.remove('hidden');
+        });
+
+        soloBtn.addEventListener('click', () => {
+          soloBtn.className = 'flex items-center justify-center gap-2 py-2.5 px-3 rounded-lg bg-surface-container-lowest shadow-sm text-on-surface font-label-md text-label-md font-semibold transition-all';
+          teamBtn.className = 'flex items-center justify-center gap-2 py-2.5 px-3 rounded-lg text-on-surface-variant hover:text-on-surface font-label-md text-label-md font-medium transition-all';
+          rosterChips.classList.add('hidden');
+        });
+      }
+
+      // Payment Selection dynamic calculation
+      function updatePaymentMode(selectedMethod) {
+        paymentCards.forEach(card => {
+          if (card.dataset.method === selectedMethod) {
+            card.classList.add('shadow-md', 'ring-2', 'ring-primary', 'bg-surface-container-lowest');
+            card.classList.remove('bg-surface-container-low');
+          } else {
+            card.classList.remove('shadow-md', 'ring-2', 'ring-primary', 'bg-surface-container-lowest');
+            card.classList.add('bg-surface-container-low');
+          }
+        });
+
+        if (selectedMethod === 'tokens') {
+          ctaBtnText.textContent = 'Complete Entry (250 $BRKT)';
+          displayTotal.textContent = '250 $BRKT';
+          displayFiatSub.textContent = '$0.00 USD cash charged';
+          walletImpactBox.style.display = 'flex';
+          tokenDiscountLine.style.display = 'flex';
+        } else if (selectedMethod === 'card') {
+          ctaBtnText.textContent = 'Pay $25.00 & Register';
+          displayTotal.textContent = '$25.00 USD';
+          displayFiatSub.textContent = 'Earns +500 $BRKT rebate';
+          walletImpactBox.style.display = 'none';
+          tokenDiscountLine.style.display = 'none';
+        } else if (selectedMethod === 'crypto') {
+          ctaBtnText.textContent = 'Authorize 25.00 USDC Entry';
+          displayTotal.textContent = '25.00 USDC';
+          displayFiatSub.textContent = 'Direct Web3 Escrow Contract';
+          walletImpactBox.style.display = 'none';
+          tokenDiscountLine.style.display = 'none';
+        }
+      }
+
+      radioOptions.forEach(radio => {
+        radio.addEventListener('change', (e) => {
+          updatePaymentMode(e.target.value);
+        });
+      });
+
+      // Submit Micro-interaction
+      const submitBtn = document.getElementById('submitRegistrationBtn');
+      if (submitBtn) {
+        submitBtn.addEventListener('click', () => {
+          const originalText = ctaBtnText.textContent;
+          submitBtn.disabled = true;
+          ctaBtnText.textContent = 'Minting Entry Pass...';
+          submitBtn.classList.add('opacity-80');
+
+          setTimeout(() => {
+            ctaBtnText.textContent = 'Registration Confirmed! ✓';
+            submitBtn.classList.remove('bg-primary', 'hover:bg-on-primary-fixed-variant');
+            submitBtn.classList.add('bg-primary-container', 'text-on-primary-container');
+            
+            setTimeout(() => {
+              alert('Registration Successful! Match lobby assigned: Room #VAL-BRKT-04. Check-in protocol starts at 18:00 EST.');
+              submitBtn.disabled = false;
+              ctaBtnText.textContent = originalText;
+              submitBtn.classList.remove('bg-primary-container', 'text-on-primary-container', 'opacity-80');
+              submitBtn.classList.add('bg-primary', 'hover:bg-on-primary-fixed-variant');
+            }, 1200);
+          }, 1000);
+        });
+      }
+    })();
+  </script>
+</div></main>
+<!-- Footer -->
+<footer class="w-full bg-slate-100 border-t border-slate-200 py-10">
+<div class="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-lg bg-white border border-slate-200 flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-emerald-600 text-[16px]">account_tree</span>
+</div>
+<span class="font-label-lg text-label-lg text-slate-900 uppercase tracking-wider font-bold">Bracket<span class="text-emerald-600">Maker</span> Core</span>
+<span class="font-body-sm text-body-sm text-slate-500 ml-2">© 2025 All bracket operations active.</span>
+</div>
+<div class="flex items-center gap-6">
+<a class="font-body-sm text-body-sm text-slate-600 hover:text-slate-900 font-medium transition-colors" data-path="tournaments" href="#">Active Tournaments</a>
+<a class="font-body-sm text-body-sm text-slate-600 hover:text-slate-900 font-medium transition-colors" data-path="brackets" href="#">Bracket Engine</a>
+<a class="font-body-sm text-body-sm text-slate-600 hover:text-slate-900 font-medium transition-colors" data-path="rules-and-tools" href="#">Rules &amp; Regulations</a>
+<span class="inline-flex items-center gap-1.5 font-label-sm text-label-sm text-emerald-700 uppercase tracking-widest bg-white border border-slate-200 px-3 py-1 rounded-full font-bold shadow-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>Real-time Telemetry
+        </span>
+</div>
+</div>
+</footer>
+</body></html>

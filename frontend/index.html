@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111024">
+  <script>
+    let theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+    try {
+      const saved = localStorage.getItem('bracketmaker-theme')
+      if (saved === 'light' || saved === 'dark') theme = saved
+    } catch {}
+    document.documentElement.dataset.theme = theme
+    document.querySelector('meta[name="theme-color"]').content = theme === 'light' ? '#f5f4fa' : '#111024'
+  </script>
+  <link rel="icon" type="image/png" href="/src/assets/favicon.png">
+  <title>Bracketmaker</title>
+</head>
+<body><div id="app"></div><script type="module" src="/src/main.js"></script></body>
+</html>

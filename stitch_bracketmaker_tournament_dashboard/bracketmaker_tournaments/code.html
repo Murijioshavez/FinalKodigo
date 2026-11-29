@@ -1,0 +1,503 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"><meta content="mobile_tab" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">tailwind.config = { theme: { extend: { "colors": { "primary": "#059669", "primary-dark": "#047857", "secondary": "#0284c7" }, "spacing": { "gutter-mobile": "1rem", "space-md": "1rem", "space-sm": "0.5rem", "margin-mobile": "1rem", "space-xs": "0.25rem", "gutter": "1.5rem", "margin": "2rem", "space-lg": "1.5rem", "space-xl": "2.5rem" }, "fontFamily": { "label-md": ["Plus Jakarta Sans"], "display": ["Plus Jakarta Sans"], "body-sm": ["Plus Jakarta Sans"], "headline-lg-mobile": ["Plus Jakarta Sans"], "stat-display": ["Plus Jakarta Sans"], "label-lg": ["Plus Jakarta Sans"], "headline-md": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"], "headline-sm": ["Plus Jakarta Sans"], "display-mobile": ["Plus Jakarta Sans"], "body-md": ["Plus Jakarta Sans"], "body-lg": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"] }, "fontSize": { "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.03em", "fontWeight": "600"}], "display": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.03em", "fontWeight": "800"}], "body-sm": ["12px", {"lineHeight": "18px", "fontWeight": "400"}], "headline-lg-mobile": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}], "stat-display": ["28px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "800"}], "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}], "headline-md": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "700"}], "label-sm": ["10px", {"lineHeight": "14px", "letterSpacing": "0.06em", "fontWeight": "700"}], "headline-sm": ["16px", {"lineHeight": "24px", "fontWeight": "600"}], "display-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "800"}], "body-md": ["14px", {"lineHeight": "22px", "fontWeight": "400"}], "body-lg": ["16px", {"lineHeight": "26px", "fontWeight": "400"}], "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}] } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head><body class="bg-slate-50 font-body-md text-slate-900 flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 bg-white/95 backdrop-blur-xl border-b border-slate-200 shadow-sm pt-safe"><div class="h-16 px-gutter-mobile flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm min-w-0"><img alt="BracketMaker Logo" class="h-8 w-auto object-contain shrink-0" src="https://lh3.googleusercontent.com/aida/ALJJyrAqOxSKCwcZKlalnGebq4J6OFtrKqM9O4jEtj1VKL-yLVpgQEurobSc_PzgUvREaTjGk5r6A47rwvPw489WscBStDhXUayzjdM9TE7L59etOcKwUIVaBPtAs2GZsQWDnIoA5hGjiW2u0jGkw3saAhg03q0tot80ms3afFKKIXfxk5qDMVfRMGJl1o4HxkUIdCKF_NLevS7QZdJVhr12AQKcYY32n5Jp9zb4zefCn2dD9Q"><div class="flex flex-col min-w-0"><span class="font-headline-sm text-headline-sm text-slate-900 truncate font-bold tracking-tight">BracketMaker</span><span class="font-label-sm text-label-sm text-slate-500 truncate uppercase tracking-wider">Tournaments</span></div></div><div class="flex items-center gap-space-sm shrink-0"><div class="hidden sm:flex items-center gap-1.5 px-3 py-1 bg-amber-50 border border-amber-200 text-amber-900 rounded-full font-label-sm text-label-sm font-bold shadow-xs"><span class="text-[14px]">🪙</span><span>480 $BRKT</span><span class="text-emerald-700 font-medium">(Free Entry Available)</span></div><button class="flex items-center gap-1.5 h-9 px-3.5 rounded-full bg-emerald-600 text-white font-label-md text-label-md hover:bg-emerald-700 transition-all shadow-sm active:scale-95"><span class="material-symbols-outlined text-[18px]">add</span><span class="whitespace-nowrap font-bold">Create</span></button><div class="w-8 h-8 rounded-full bg-emerald-100 border border-emerald-300 flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-emerald-800 text-[18px]">person</span></div></div></div></header><main class="flex-1 w-full pt-16 pb-24 bg-slate-50"><div class="flex flex-col w-full pb-8">
+<!-- Interactive Explorer Header & Search Section -->
+<section class="px-gutter-mobile pt-space-sm flex flex-col gap-space-md">
+<!-- Live Arena Stat Strip -->
+<div class="flex items-center justify-between bg-white border border-slate-200 shadow-sm px-space-md py-2.5 rounded-xl">
+<div class="flex items-center gap-2">
+<span class="relative flex h-2.5 w-2.5">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-600"></span>
+</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-emerald-700 font-bold">14 Live Arenas</span>
+</div>
+<div class="flex items-center gap-1.5 text-slate-600 font-label-sm text-label-sm font-medium">
+<span class="material-symbols-outlined text-[16px] text-sky-600">groups</span>
+<span>1,420 Active Competitors</span>
+</div>
+</div><div class="flex items-center justify-between bg-amber-50/70 border border-amber-200/80 px-3.5 py-2 rounded-xl text-amber-950 font-label-sm text-label-sm shadow-xs"><div class="flex items-center gap-1.5 font-bold"><span class="text-[16px]">🪙</span><span>480 $BRKT</span><span class="text-slate-400 font-normal">|</span><span class="text-emerald-700 font-semibold">Free Entry Available</span></div><span class="bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full font-bold text-[10px]">ACTIVE WALLET</span></div>
+<!-- Title & Subtitle Context -->
+<div class="flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-slate-900 tracking-tight font-extrabold flex items-center gap-2">
+          Explore Tournaments
+          <span class="material-symbols-outlined text-emerald-600 text-[24px]">radar</span>
+</h1>
+<button aria-label="Toggle filter view" class="p-2 rounded-lg bg-white border border-slate-200 text-slate-600 hover:text-emerald-700 shadow-sm transition-colors flex items-center justify-center active:scale-95" id="view-toggle-btn">
+<span class="material-symbols-outlined text-[20px]">tune</span>
+</button>
+</div>
+<p class="font-body-sm text-body-sm text-slate-500">Track live brackets, player seeds, and instant cyber-arena matchups.</p>
+</div>
+<!-- High Contrast Search Bar -->
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-[20px] pointer-events-none transition-colors" id="search-icon">search</span>
+<input class="w-full bg-white border border-slate-200 text-slate-900 placeholder:text-slate-400 font-body-md text-body-md pl-11 pr-10 py-3 rounded-xl outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 shadow-sm transition-all" id="tournament-search" placeholder="Search tournaments, titles, seeds..." type="search">
+<button class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 p-1" id="clear-search-btn">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<!-- Category Filter Pills (Horizontal Snapping Row) -->
+<div class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar -mx-gutter-mobile px-gutter-mobile" id="category-pills">
+<button class="cat-pill shrink-0 px-4 py-2 rounded-full font-label-md text-label-md bg-emerald-600 text-white font-bold shadow-sm transition-all active:scale-95" data-cat="all">
+        All Brackets
+      </button>
+<button class="cat-pill shrink-0 px-4 py-2 rounded-full font-label-md text-label-md bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 hover:text-slate-900 shadow-sm transition-all active:scale-95 flex items-center gap-1.5" data-cat="esports">
+<span class="material-symbols-outlined text-[16px] text-sky-600">sports_esports</span>
+        Esports
+      </button>
+<button class="cat-pill shrink-0 px-4 py-2 rounded-full font-label-md text-label-md bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 hover:text-slate-900 shadow-sm transition-all active:scale-95 flex items-center gap-1.5" data-cat="sports">
+<span class="material-symbols-outlined text-[16px] text-amber-600">sports_soccer</span>
+        Sports
+      </button>
+<button class="cat-pill shrink-0 px-4 py-2 rounded-full font-label-md text-label-md bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 hover:text-slate-900 shadow-sm transition-all active:scale-95 flex items-center gap-1.5" data-cat="board games">
+<span class="material-symbols-outlined text-[16px] text-indigo-600">chess</span>
+        Board Games
+      </button>
+<button class="cat-pill shrink-0 px-4 py-2 rounded-full font-label-md text-label-md bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 hover:text-slate-900 shadow-sm transition-all active:scale-95 flex items-center gap-1.5" data-cat="token"><span>🪙</span><span>Token Buy-in</span></button><button class="cat-pill shrink-0 px-4 py-2 rounded-full font-label-md text-label-md bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 hover:text-slate-900 shadow-sm transition-all active:scale-95 flex items-center gap-1.5" data-cat="free"><span>🎟️</span><span>Free Pass</span></button></div>
+</section>
+<!-- Live Bracket Feed -->
+<section class="px-gutter-mobile mt-space-md flex flex-col gap-4" id="bracket-cards-container">
+<!-- CARD 1: Valorant (Live In-Progress) -->
+<article class="tournament-card group relative flex flex-col bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-md hover:border-slate-300 transition-all duration-300" data-category="esports" data-title="Valorant Champions Invitational Tactical FPS">
+<div class="relative w-full h-36 bg-slate-100 overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Dark dramatic esports stadium stage with intense green and cyan neon lighting, giant curved LED screens showing tactical shooter game maps, silhouetted shouting tournament audience and fog machine atmospheric haze" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqeXfiUEFW-6ExFLAIT2Yic13ks1R1bSal-swj6Eezz0Rf9zH8IcTkpS7bsEU7gBO0zuE_DcbGodY1CsE3oE-VPF1nuZLgvJ7MGhk5WEuxK6tYsHBJykmFnoR794ubYqtGTgoO-6uAhyQ_XUUa6jAig0ByfFOLZF5XD_gM5VzSXBh7l31uTcXpFdhwacEUZAWHzEcQB7zOWMNmGf_ktPmea9a6gXMBv7l9qIlwBk80">
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"></div>
+<div class="absolute top-3 left-3 flex items-center gap-1.5 bg-white/95 backdrop-blur-md px-2.5 py-1 rounded-full text-slate-800 font-label-sm text-label-sm font-bold shadow-sm">
+<span class="material-symbols-outlined text-[14px] text-sky-600">sports_esports</span>
+          Esports • Tactical FPS
+        </div>
+<div class="absolute top-3 right-3 flex items-center gap-1.5 bg-emerald-50 text-emerald-800 border border-emerald-200 backdrop-blur-md px-2.5 py-1 rounded-full font-label-sm text-label-sm font-bold shadow-sm">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-600"></span>
+</span>
+          In Progress
+        </div>
+</div>
+<div class="p-4 flex flex-col gap-3">
+<div class="flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-slate-900 font-bold group-hover:text-emerald-700 transition-colors">Valorant Champions Invitational</h2>
+</div>
+<div class="flex items-center gap-3 text-slate-500 font-label-md text-label-md">
+<span class="flex items-center gap-1 text-slate-700 font-semibold">
+<span class="material-symbols-outlined text-[16px] text-emerald-600">group</span>
+              16 Players
+            </span>
+<span class="text-slate-300">•</span>
+<span class="flex items-center gap-1 text-sky-700 font-medium">
+<span class="material-symbols-outlined text-[16px]">account_tree</span>
+              Single Elimination
+            </span>
+</div>
+</div>
+<!-- Telemetry Match Tracker Pill -->
+<div class="flex flex-col gap-1.5 bg-emerald-50/60 border border-emerald-200/80 p-2.5 rounded-xl"><div class="flex items-center justify-between text-label-sm font-label-sm text-slate-700"><div class="flex items-center gap-1 font-semibold"><span>Entry: $25 or 250 $BRKT</span><span class="text-slate-300">•</span><span class="text-emerald-700 font-bold">Earn +500 $BRKT</span></div><span class="bg-amber-100 text-amber-900 px-2 py-0.5 rounded-full font-bold text-[10px]">🎯 Betting Active</span></div><div class="flex items-center gap-1 text-[11px] text-emerald-800 font-bold"><span class="material-symbols-outlined text-[14px] text-emerald-600">check_circle</span><span>✓ Free Entry Ready (250 / 480 $BRKT)</span></div></div><div class="bg-slate-50 border border-slate-200/80 flex items-center justify-between px-3 py-2 rounded-xl">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-emerald-600 text-[18px]">stream</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-slate-400 uppercase tracking-wider font-semibold">Current Round</span>
+<span class="font-label-md text-label-md text-slate-800 font-semibold">Semifinals (Match 7/8)</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full font-bold">BO3</span>
+</div>
+<div class="pt-1 flex items-center justify-between">
+<div class="flex -space-x-2">
+<div class="w-7 h-7 rounded-full bg-emerald-100 border-2 border-white flex items-center justify-center font-label-sm text-label-sm font-bold text-emerald-700 shadow-xs">S1</div>
+<div class="w-7 h-7 rounded-full bg-sky-100 border-2 border-white flex items-center justify-center font-label-sm text-label-sm font-bold text-sky-700 shadow-xs">FX</div>
+<div class="w-7 h-7 rounded-full bg-amber-100 border-2 border-white flex items-center justify-center font-label-sm text-label-sm font-bold text-amber-700 shadow-xs">NV</div>
+</div>
+<button class="view-bracket-cta flex items-center gap-1.5 px-4 py-2 bg-emerald-600 text-white rounded-xl font-label-md text-label-md font-bold shadow-sm hover:bg-emerald-700 transition-all active:scale-95">
+<span>View Bracket</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</article>
+<!-- CARD 2: Smash Bros (Finished / Crowned) -->
+<article class="tournament-card group relative flex flex-col bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-md hover:border-slate-300 transition-all duration-300" data-category="esports" data-title="Smash Bros Ultimate Showdown Fighting">
+<div class="relative w-full h-36 bg-slate-100 overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Competitive fighting game tournament spotlight arena with golden sparks, dynamic stage lights casting vibrant yellow and indigo reflections onto sleek acrylic tournament desks and arcade fight-sticks" src="https://lh3.googleusercontent.com/aida-public/AB6AXuACx6DIDdeHWVKN3_Bx9eSaLU0EL-rfv-vRxoUcrESe423vwcYXLZgvvAYI9lGtLweqHJGDydays00xtylOvDKknPf-QDLEPfKqo27H5SduzVJjePo5DQfJ7jj7RZSh4VGrWk_38YGWwMvdrd1AFCmYDHzX9XZxWEbxJms72nyAc552uXPeJS-mp5GNMNJxEdpG6Xhp0TjLRv81vqOFsZqq-Jj01Pun97T_RmWC-7-U">
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"></div>
+<div class="absolute top-3 left-3 flex items-center gap-1.5 bg-white/95 backdrop-blur-md px-2.5 py-1 rounded-full text-slate-800 font-label-sm text-label-sm font-bold shadow-sm">
+<span class="material-symbols-outlined text-[14px] text-sky-600">sports_martial_arts</span>
+          Esports • Fighting
+        </div>
+<div class="absolute top-3 right-3 flex items-center gap-1.5 bg-amber-50 text-amber-800 border border-amber-200 backdrop-blur-md px-2.5 py-1 rounded-full font-label-sm text-label-sm font-bold shadow-sm">
+<span class="material-symbols-outlined text-[14px] text-amber-600">emoji_events</span>
+          Finished
+        </div>
+</div>
+<div class="p-4 flex flex-col gap-3">
+<div class="flex flex-col gap-1">
+<h2 class="font-headline-sm text-headline-sm text-slate-900 font-bold group-hover:text-amber-700 transition-colors">Smash Bros Ultimate Showdown</h2>
+<div class="flex items-center gap-3 text-slate-500 font-label-md text-label-md">
+<span class="flex items-center gap-1 text-slate-700 font-semibold">
+<span class="material-symbols-outlined text-[16px] text-amber-600">group</span>
+              32 Players
+            </span>
+<span class="text-slate-300">•</span>
+<span class="flex items-center gap-1 text-slate-600 font-medium">
+<span class="material-symbols-outlined text-[16px]">military_tech</span>
+              Double Elimination
+            </span>
+</div>
+</div>
+<!-- Champion Trophy Banner -->
+<div class="flex items-center justify-between bg-slate-50 border border-slate-200/80 px-3 py-2 rounded-xl font-label-sm text-label-sm"><div class="flex items-center gap-1.5 font-semibold text-slate-800"><span class="material-symbols-outlined text-[16px] text-emerald-600">confirmation_number</span><span>Entry: Free Entry</span></div><span class="bg-sky-100 text-sky-800 px-2 py-0.5 rounded-full font-bold text-[10px]">🎯 Spectator Betting Open</span></div><div class="bg-amber-50/70 border border-amber-200/80 flex items-center justify-between px-3 py-2.5 rounded-xl">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-full bg-amber-100 flex items-center justify-center text-amber-700 font-bold">
+              👑
+            </div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-amber-800 uppercase tracking-wider font-semibold">Tournament Winner</span>
+<span class="font-label-md text-label-md text-amber-950 font-extrabold tracking-wide">EchoStrike</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm bg-white border border-amber-200 text-amber-900 font-bold px-2 py-0.5 rounded-full shadow-xs">Score 3 - 1</span>
+</div>
+<div class="pt-1 flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-slate-500">Archived 2h ago</span>
+<button class="view-bracket-cta flex items-center gap-1.5 px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 rounded-xl font-label-md text-label-md font-bold transition-all active:scale-95">
+<span>View Bracket</span>
+<span class="material-symbols-outlined text-[18px] text-slate-600">arrow_forward</span>
+</button>
+</div>
+</div>
+</article>
+<!-- CARD 3: Premier League 3v3 Futsal (Live In-Progress) -->
+<article class="tournament-card group relative flex flex-col bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-md hover:border-slate-300 transition-all duration-300" data-category="sports" data-title="Premier League 3v3 Futsal Soccer Sports">
+<div class="relative w-full h-36 bg-slate-100 overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="High-speed indoor futsal turf court lit by cinematic cyan and emerald stadium floodlights, dynamic turf surface reflections, blurred motion of players in geometric cyber jerseys" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCTKtIqwRIr11wDc6WrV5IicFV_EOyTqP9B02J4Ga1mRtMMVzpkKcWRIikSrH-ldomCDkPjDsKOaR4d24_mJQ8MddDjJjak80_jzYSftXCCNWQLWtDPw5EWLCm8vJkxbqIW_HyixIi0rHrO5agBkDSpB-8Trmji45eSvRb5CRiMfQkKh_p3FBXVZRksYEIvSQlpjQ1ZRDvA4WsbR4pVCup7RVTz46W9pf9rnXRZ6wRl">
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"></div>
+<div class="absolute top-3 left-3 flex items-center gap-1.5 bg-white/95 backdrop-blur-md px-2.5 py-1 rounded-full text-slate-800 font-label-sm text-label-sm font-bold shadow-sm">
+<span class="material-symbols-outlined text-[14px] text-emerald-600">sports_soccer</span>
+          Sports • Soccer
+        </div>
+<div class="absolute top-3 right-3 flex items-center gap-1.5 bg-emerald-50 text-emerald-800 border border-emerald-200 backdrop-blur-md px-2.5 py-1 rounded-full font-label-sm text-label-sm font-bold shadow-sm">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-600"></span>
+</span>
+          In Progress
+        </div>
+</div>
+<div class="p-4 flex flex-col gap-3">
+<div class="flex flex-col gap-1">
+<h2 class="font-headline-sm text-headline-sm text-slate-900 font-bold group-hover:text-emerald-700 transition-colors">Premier League 3v3 Futsal</h2>
+<div class="flex items-center gap-3 text-slate-500 font-label-md text-label-md">
+<span class="flex items-center gap-1 text-slate-700 font-semibold">
+<span class="material-symbols-outlined text-[16px] text-emerald-600">shield</span>
+              8 Teams
+            </span>
+<span class="text-slate-300">•</span>
+<span class="flex items-center gap-1 text-sky-700 font-medium">
+<span class="material-symbols-outlined text-[16px]">sync_alt</span>
+              Double Elimination
+            </span>
+</div>
+</div>
+<!-- Progress Tracker Block -->
+<div class="flex items-center justify-between bg-emerald-50/60 border border-emerald-200/80 px-3 py-2 rounded-xl font-label-sm text-label-sm"><div class="flex items-center gap-1.5 font-semibold text-slate-800"><span class="text-[14px]">🪙</span><span>Entry: $50 or 500 $BRKT</span></div><span class="bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full font-bold text-[10px]">Earn +1,000 $BRKT</span></div><div class="bg-slate-50 border border-slate-200/80 flex items-center justify-between px-3 py-2 rounded-xl">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sky-600 text-[18px]">timer</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-slate-400 uppercase tracking-wider font-semibold">Format Status</span>
+<span class="font-label-md text-label-md text-slate-800 font-semibold">Round of 4 • Match #5</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm bg-sky-100 text-sky-800 px-2.5 py-0.5 rounded-full font-bold">Live Pitch 2</span>
+</div>
+<div class="pt-1 flex items-center justify-between">
+<div class="flex items-center gap-1.5 text-slate-600 font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[16px] text-emerald-600">bolt</span>
+<span>Next: Metro Strikers vs Apex FC</span>
+</div>
+<button class="view-bracket-cta flex items-center gap-1.5 px-4 py-2 bg-emerald-600 text-white rounded-xl font-label-md text-label-md font-bold shadow-sm hover:bg-emerald-700 transition-all active:scale-95">
+<span>View Bracket</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</article>
+<!-- CARD 4: Grandmaster Chess Classic (Finished) -->
+<article class="tournament-card group relative flex flex-col bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-md hover:border-slate-300 transition-all duration-300" data-category="board games" data-title="Grandmaster Chess Classic Board Games Strategy">
+<div class="relative w-full h-36 bg-slate-100 overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Macro view of a luxury obsidian and frosted glass chessboard on a dark slate surface, with soft amber directional rim lighting picking up the geometric silhouettes of kings and knights" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBf--z25HKGab3V7kwkUJB6UV46_Tl-ojLgJXy34b_En3XXpO5ggDckhhwDlP9kcf6-gicH1Q5zkgtvlEciZ31MDyRMrbARjlwTw4YXxYMY-V-0ZT4rh1te1dNkltsm_geOg2RfaR3TzFidU1DYuejeFiwTNZ_QnybE3IbUsYUMVZyeL3L-q6QDc4wXxEiEVhnRTFBdZInY2LSYaUDJQ1VXB3IuGgykUkVahRvmYCsT">
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"></div>
+<div class="absolute top-3 left-3 flex items-center gap-1.5 bg-white/95 backdrop-blur-md px-2.5 py-1 rounded-full text-slate-800 font-label-sm text-label-sm font-bold shadow-sm">
+<span class="material-symbols-outlined text-[14px] text-indigo-600">grid_4x4</span>
+          Board Games • Strategy
+        </div>
+<div class="absolute top-3 right-3 flex items-center gap-1.5 bg-amber-50 text-amber-800 border border-amber-200 backdrop-blur-md px-2.5 py-1 rounded-full font-label-sm text-label-sm font-bold shadow-sm">
+<span class="material-symbols-outlined text-[14px] text-amber-600">emoji_events</span>
+          Finished
+        </div>
+</div>
+<div class="p-4 flex flex-col gap-3">
+<div class="flex flex-col gap-1">
+<h2 class="font-headline-sm text-headline-sm text-slate-900 font-bold group-hover:text-amber-700 transition-colors">Grandmaster Chess Classic</h2>
+<div class="flex items-center gap-3 text-slate-500 font-label-md text-label-md">
+<span class="flex items-center gap-1 text-slate-700 font-semibold">
+<span class="material-symbols-outlined text-[16px] text-amber-600">person</span>
+              16 Players
+            </span>
+<span class="text-slate-300">•</span>
+<span class="flex items-center gap-1 text-slate-600 font-medium">
+<span class="material-symbols-outlined text-[16px]">format_list_numbered</span>
+              Single Elimination
+            </span>
+</div>
+</div>
+<!-- Champion Box -->
+<div class="bg-amber-50/70 border border-amber-200/80 flex items-center justify-between px-3 py-2.5 rounded-xl">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-full bg-amber-100 flex items-center justify-center text-amber-700 font-bold">
+              👑
+            </div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-amber-800 uppercase tracking-wider font-semibold">Grand Champion</span>
+<span class="font-label-md text-label-md text-amber-950 font-extrabold tracking-wide">Kasparov_Jr</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm bg-white border border-amber-200 text-amber-900 font-bold px-2 py-0.5 rounded-full shadow-xs">Tiebreak 2-1</span>
+</div>
+<div class="pt-1 flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-slate-500">Rapid 15+10 Format</span>
+<button class="view-bracket-cta flex items-center gap-1.5 px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 rounded-xl font-label-md text-label-md font-bold transition-all active:scale-95">
+<span>View Bracket</span>
+<span class="material-symbols-outlined text-[18px] text-slate-600">arrow_forward</span>
+</button>
+</div>
+</div>
+</article>
+<!-- CARD 5: Rocket League Spring Cup (Live Swiss) -->
+<article class="tournament-card group relative flex flex-col bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-md hover:border-slate-300 transition-all duration-300" data-category="esports" data-title="Rocket League Spring Cup Vehicular Esports">
+<div class="relative w-full h-36 bg-slate-100 overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Futuristic neon car arena with booster flame trails glowing cyan and emerald streaks across a reflective high-tech indoor colosseum dome at midnight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOFfpJmervhinO2gZevk1o0F8aZH3v4EOY5u2XSqoM3kRNiQu8CMnk_uHwl_6Rbqs1rzLGXMR5FPLDMUlJsi5ElFOvc8vjGZ5DKGYE5joU08kL-o6XTL2jTVm_m7vp1PwLdc3e_Az959jInGWxzjUiDlfV6Y4Y7m9qVJ1HQQB5T8g1sVvLA4OfC467MClfEpK4jtTEGfuR7Z53qLiUGi-jQl5c8c0oLv8yPI-ghrwm">
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"></div>
+<div class="absolute top-3 left-3 flex items-center gap-1.5 bg-white/95 backdrop-blur-md px-2.5 py-1 rounded-full text-slate-800 font-label-sm text-label-sm font-bold shadow-sm">
+<span class="material-symbols-outlined text-[14px] text-sky-600">sports_motorsports</span>
+          Esports • Vehicular
+        </div>
+<div class="absolute top-3 right-3 flex items-center gap-1.5 bg-emerald-50 text-emerald-800 border border-emerald-200 backdrop-blur-md px-2.5 py-1 rounded-full font-label-sm text-label-sm font-bold shadow-sm">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-600"></span>
+</span>
+          In Progress
+        </div>
+</div>
+<div class="p-4 flex flex-col gap-3">
+<div class="flex flex-col gap-1">
+<h2 class="font-headline-sm text-headline-sm text-slate-900 font-bold group-hover:text-emerald-700 transition-colors">Rocket League Spring Cup</h2>
+<div class="flex items-center gap-3 text-slate-500 font-label-md text-label-md">
+<span class="flex items-center gap-1 text-slate-700 font-semibold">
+<span class="material-symbols-outlined text-[16px] text-emerald-600">groups</span>
+              64 Teams
+            </span>
+<span class="text-slate-300">•</span>
+<span class="flex items-center gap-1 text-sky-700 font-medium">
+<span class="material-symbols-outlined text-[16px]">swap_calls</span>
+              Swiss Format
+            </span>
+</div>
+</div>
+<!-- Telemetry Match Tracker Pill -->
+<div class="bg-slate-50 border border-slate-200/80 flex items-center justify-between px-3 py-2 rounded-xl">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sky-600 text-[18px]">hub</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-slate-400 uppercase tracking-wider font-semibold">Tournament Stage</span>
+<span class="font-label-md text-label-md text-slate-800 font-semibold">Swiss Format • Round 3</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full font-bold">12 Streams</span>
+</div>
+<div class="pt-1 flex items-center justify-between">
+<div class="flex items-center gap-1.5 text-slate-600 font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[16px] text-sky-600">trending_up</span>
+<span>Upper Bracket: 2-0 Pool</span>
+</div>
+<button class="view-bracket-cta flex items-center gap-1.5 px-4 py-2 bg-emerald-600 text-white rounded-xl font-label-md text-label-md font-bold shadow-sm hover:bg-emerald-700 transition-all active:scale-95">
+<span>View Bracket</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Playful Interactive Empty State (Revealed when search yields zero matches) -->
+<div class="hidden flex-col items-center justify-center p-8 bg-white border border-slate-200 shadow-sm rounded-2xl text-center gap-3" id="no-results-state">
+<div class="w-16 h-16 rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600">
+<span class="material-symbols-outlined text-[36px]">travel_explore</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-slate-900 font-bold">No Tournaments Discovered</h3>
+<p class="font-body-sm text-body-sm text-slate-500 max-w-xs">We scanned every active tournament bracket, but couldn't find a match. Try tweaking your search term or switch filters!</p>
+<button class="mt-2 px-4 py-2 bg-slate-100 hover:bg-slate-200 border border-slate-200 text-emerald-700 rounded-full font-label-md text-label-md font-bold transition-all active:scale-95" id="reset-search-btn">
+        Reset Search Filter
+      </button>
+</div>
+</section>
+<!-- Interactive Modal Drawer for Quick Bracket Preview -->
+<div class="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-900/40 backdrop-blur-sm hidden transition-opacity" id="preview-modal">
+<div class="w-full sm:max-w-md bg-white border border-slate-200 rounded-t-2xl sm:rounded-2xl p-space-md flex flex-col gap-4 shadow-xl">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-emerald-600 text-[24px]">account_tree</span>
+<h3 class="font-headline-sm text-headline-sm text-slate-900 font-bold" id="modal-bracket-title">Bracket Explorer</h3>
+</div>
+<button class="p-1.5 rounded-full bg-slate-100 text-slate-500 hover:text-slate-800 transition-colors" id="close-modal-btn">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<!-- Micro Bracket Visual Wireframe -->
+<div class="bg-slate-50 border border-slate-200 p-3 rounded-xl flex flex-col gap-2">
+<span class="font-label-sm text-label-sm text-slate-500 uppercase tracking-wider font-semibold">Active Tree Snapshot</span>
+<div class="flex items-center justify-between gap-2">
+<div class="flex flex-col gap-1.5 flex-1">
+<div class="bg-white border border-slate-200 px-2 py-1.5 rounded text-slate-800 font-label-sm text-label-sm flex justify-between">
+<span>Seed 1: NeonViper</span>
+<span class="text-emerald-600 font-bold">2</span>
+</div>
+<div class="bg-white border border-slate-200 px-2 py-1.5 rounded text-slate-400 font-label-sm text-label-sm flex justify-between">
+<span>Seed 8: ShadowGamer</span>
+<span>0</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-400 text-[18px]">double_arrow</span>
+<div class="flex flex-col gap-1.5 flex-1">
+<div class="bg-emerald-50 border border-emerald-300 px-2 py-2 rounded text-emerald-800 font-label-sm text-label-sm font-bold flex justify-between">
+<span>NeonViper</span>
+<span class="text-emerald-600">LIVE</span>
+</div>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex-1 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl font-label-md text-label-md flex items-center justify-center gap-2 shadow-sm active:scale-95 transition-all" id="modal-launch-btn">
+<span class="material-symbols-outlined text-[18px]">fullscreen</span>
+<span>Open Full Interactive Tree</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<script>
+  (function initTournamentExplorer() {
+    const searchInput = document.getElementById('tournament-search');
+    const clearBtn = document.getElementById('clear-search-btn');
+    const resetBtn = document.getElementById('reset-search-btn');
+    const catPills = document.querySelectorAll('.cat-pill');
+    const cards = document.querySelectorAll('.tournament-card');
+    const noResults = document.getElementById('no-results-state');
+    const previewModal = document.getElementById('preview-modal');
+    const modalTitle = document.getElementById('modal-bracket-title');
+    const closeModalBtn = document.getElementById('close-modal-btn');
+    const modalLaunchBtn = document.getElementById('modal-launch-btn');
+
+    let currentCategory = 'all';
+
+    function filterTournaments() {
+      const query = (searchInput.value || '').trim().toLowerCase();
+      let visibleCount = 0;
+
+      cards.forEach(card => {
+        const cardCat = (card.getAttribute('data-category') || '').toLowerCase();
+        const cardText = (card.getAttribute('data-title') || '').toLowerCase();
+
+        const matchesCat = currentCategory === 'all' || cardCat === currentCategory;
+        const matchesQuery = !query || cardText.includes(query);
+
+        if (matchesCat && matchesQuery) {
+          card.classList.remove('hidden');
+          card.classList.add('flex');
+          visibleCount++;
+        } else {
+          card.classList.add('hidden');
+          card.classList.remove('flex');
+        }
+      });
+
+      if (visibleCount === 0) {
+        noResults.classList.remove('hidden');
+        noResults.classList.add('flex');
+      } else {
+        noResults.classList.add('hidden');
+        noResults.classList.remove('flex');
+      }
+
+      clearBtn.classList.toggle('hidden', query.length === 0);
+    }
+
+    searchInput.addEventListener('input', filterTournaments);
+
+    clearBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      filterTournaments();
+      searchInput.focus();
+    });
+
+    resetBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      currentCategory = 'all';
+      updatePills();
+      filterTournaments();
+    });
+
+    function updatePills() {
+      catPills.forEach(pill => {
+        const cat = pill.getAttribute('data-cat');
+        if (cat === currentCategory) {
+          pill.className = 'cat-pill shrink-0 px-4 py-2 rounded-full font-label-md text-label-md bg-emerald-600 text-white font-bold shadow-sm transition-all active:scale-95';
+        } else {
+          pill.className = 'cat-pill shrink-0 px-4 py-2 rounded-full font-label-md text-label-md bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 hover:text-slate-900 shadow-sm transition-all active:scale-95 flex items-center gap-1.5';
+        }
+      });
+    }
+
+    catPills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        currentCategory = pill.getAttribute('data-cat');
+        updatePills();
+        filterTournaments();
+      });
+    });
+
+    // View bracket button interactive preview modal
+    document.querySelectorAll('.view-bracket-cta').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const card = btn.closest('.tournament-card');
+        const titleEl = card ? card.querySelector('h2') : null;
+        if (titleEl) {
+          modalTitle.textContent = titleEl.textContent;
+        }
+        previewModal.classList.remove('hidden');
+      });
+    });
+
+    closeModalBtn.addEventListener('click', () => {
+      previewModal.classList.add('hidden');
+    });
+
+    modalLaunchBtn.addEventListener('click', () => {
+      previewModal.classList.add('hidden');
+      searchInput.scrollIntoView({ behavior: 'smooth' });
+    });
+
+    previewModal.addEventListener('click', (e) => {
+      if (e.target === previewModal) {
+        previewModal.classList.add('hidden');
+      }
+    });
+  })();
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-white/95 backdrop-blur-xl border-t border-slate-200 shadow-lg"><div class="flex justify-around items-center h-16 px-space-xs"><a aria-current="page" class="flex flex-col items-center justify-center gap-1 w-16 h-12 transition-colors text-emerald-600 font-label-md" data-path="tournaments" href="#"><span class="material-symbols-outlined text-[22px]">emoji_events</span><span class="font-label-sm text-label-sm font-semibold">Tourneys</span></a><a class="flex flex-col items-center justify-center gap-1 w-16 h-12 text-slate-500 hover:text-slate-900 transition-colors" data-path="my-brackets" href="#"><span class="material-symbols-outlined text-[22px]">account_tree</span><span class="font-label-sm text-label-sm font-medium">Brackets</span></a><a class="flex flex-col items-center justify-center gap-1 w-16 h-12 text-slate-500 hover:text-slate-900 transition-colors" data-path="leaderboards" href="#"><span class="material-symbols-outlined text-[22px]">leaderboard</span><span class="font-label-sm text-label-sm font-medium">Ranking</span></a><a class="flex flex-col items-center justify-center gap-1 w-16 h-12 text-slate-500 hover:text-slate-900 transition-colors" data-path="settings" href="#"><span class="material-symbols-outlined text-[22px]">settings</span><span class="font-label-sm text-label-sm font-medium">Settings</span></a></div></nav>
+
+</body></html>

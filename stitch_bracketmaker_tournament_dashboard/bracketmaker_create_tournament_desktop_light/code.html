@@ -1,0 +1,281 @@
+<!DOCTYPE html><html class="light" lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_standard" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "primary": "#059669", "on-surface-variant": "#64748b", "surface-dim": "#f1f5f9", "surface-container-high": "#e2e8f0", "tertiary": "#d97706", "surface-bright": "#ffffff", "surface-container": "#f8fafc", "on-error-container": "#991b1b", "on-primary-container": "#ffffff", "surface-container-highest": "#cbd5e1", "outline": "#94a3b8", "outline-variant": "#e2e8f0", "surface-container-lowest": "#ffffff", "on-surface": "#0f172a", "background": "#f8fafc", "secondary": "#0284c7", "surface": "#f8fafc", "surface-container-low": "#ffffff", "primary-container": "#059669", "on-background": "#0f172a", "error": "#ef4444" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-md": "1rem", "space-sm": "0.5rem", "space-xs": "0.25rem", "gutter": "1.5rem", "gutter-mobile": "1rem", "margin": "2rem", "margin-mobile": "1rem", "space-lg": "1.5rem", "space-xl": "2.5rem" }, "fontFamily": { "headline-lg": [ "Plus Jakarta Sans" ], "stat-display": [ "Plus Jakarta Sans" ], "label-sm": [ "Plus Jakarta Sans" ], "headline-lg-mobile": [ "Plus Jakarta Sans" ], "headline-sm": [ "Plus Jakarta Sans" ], "display": [ "Plus Jakarta Sans" ], "body-lg": [ "Plus Jakarta Sans" ], "label-lg": [ "Plus Jakarta Sans" ], "body-sm": [ "Plus Jakarta Sans" ], "body-md": [ "Plus Jakarta Sans" ], "display-mobile": [ "Plus Jakarta Sans" ], "label-md": [ "Plus Jakarta Sans" ], "headline-md": [ "Plus Jakarta Sans" ] }, "fontSize": { "headline-lg": [ "32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" } ], "stat-display": [ "28px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "800" } ], "label-sm": [ "10px", { "lineHeight": "14px", "letterSpacing": "0.06em", "fontWeight": "700" } ], "headline-lg-mobile": [ "24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" } ], "headline-sm": [ "16px", { "lineHeight": "24px", "fontWeight": "600" } ], "display": [ "48px", { "lineHeight": "56px", "letterSpacing": "-0.03em", "fontWeight": "800" } ], "body-lg": [ "16px", { "lineHeight": "26px", "fontWeight": "400" } ], "label-lg": [ "14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" } ], "body-sm": [ "12px", { "lineHeight": "18px", "fontWeight": "400" } ], "body-md": [ "14px", { "lineHeight": "22px", "fontWeight": "400" } ], "display-mobile": [ "32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "800" } ], "label-md": [ "12px", { "lineHeight": "16px", "letterSpacing": "0.03em", "fontWeight": "600" } ], "headline-md": [ "20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "700" } ] } } } };</script></head><body class="bg-slate-50 font-body-md text-slate-900 antialiased selection:bg-emerald-100 selection:text-emerald-900"><header class="fixed top-0 w-full z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm"><div class="h-16 max-w-7xl mx-auto px-margin flex items-center justify-between gap-gutter"><div class="flex items-center gap-space-xl"><a class="flex items-center gap-space-sm group" data-path="tournaments" href="#"><div class="w-9 h-9 rounded-lg bg-emerald-50 border border-emerald-200 flex items-center justify-center group-hover:bg-emerald-100 transition-all"><span class="material-symbols-outlined text-emerald-600 text-[22px]">account_tree</span></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm uppercase tracking-wider text-slate-900 leading-none font-bold">Bracket<span class="text-emerald-600">Maker</span></span><span class="font-label-sm text-label-sm uppercase tracking-widest text-slate-500 font-semibold">Esports Ops</span></div></a><nav class="hidden lg:flex items-center gap-1"><a class="font-label-lg text-label-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 px-3 py-1.5 rounded-lg transition-colors font-medium" data-path="tournaments" href="#">Tournaments</a><a class="font-label-lg text-label-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 px-3 py-1.5 rounded-lg transition-colors font-medium" data-path="brackets" href="#">Brackets</a><a class="font-label-lg text-label-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 px-3 py-1.5 rounded-lg transition-colors font-medium" data-path="leaderboards" href="#">Leaderboards</a><a class="font-label-lg text-label-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 px-3 py-1.5 rounded-lg transition-colors font-medium" data-path="rules-and-tools" href="#">Rules &amp; Tools</a></nav></div><div class="flex items-center gap-gutter"><div class="relative hidden md:flex items-center w-64"><span class="material-symbols-outlined text-slate-400 absolute left-3 pointer-events-none text-[18px]">search</span><input class="w-full bg-slate-50 border border-slate-200 text-slate-900 placeholder:text-slate-400 font-body-sm text-body-sm pl-9 pr-3 py-1.5 rounded-lg outline-none focus:bg-white focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all" placeholder="Search matches, brackets..." type="text"></div><a class="hidden sm:inline-flex items-center gap-space-xs bg-emerald-600 hover:bg-emerald-700 text-white font-label-lg text-label-lg px-4 py-2 rounded-lg shadow-sm hover:shadow-md transition-all font-semibold" data-path="create-tournament" href="#"><span class="material-symbols-outlined text-[18px]">add</span>Create Tournament</a><div class="flex items-center gap-space-sm pl-2"><button class="w-9 h-9 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-200 flex items-center justify-center text-slate-600 hover:text-slate-900 transition-colors relative" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-emerald-500"></span></button><a class="flex items-center" data-path="user-profile" href="#"><div class="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center shadow-sm"><span class="material-symbols-outlined text-[18px]">person</span></div></a></div></div></div></header><main class="w-full pt-16 bg-slate-50 min-h-screen"><div class="flex flex-col w-full">
+<div class="w-full max-w-4xl mx-auto px-margin py- space-xl py-10 flex flex-col items-center">
+<!-- Navigation Breadcrumb & Draft State Pill -->
+<div class="w-full max-w-2xl flex items-center justify-between mb-space-lg">
+<a class="inline-flex items-center gap-space-xs text-slate-600 hover:text-emerald-700 transition-colors group" data-path="tournaments" href="#">
+<span class="material-symbols-outlined text-[18px] group-hover:-translate-x-1 transition-transform">arrow_back</span>
+<span class="font-label-lg text-label-lg font-medium">Back to Tournaments</span>
+</a>
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 border border-amber-200">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>
+<span class="font-label-sm text-label-sm text-amber-700 font-bold uppercase tracking-widest">Draft Mode</span>
+</div>
+</div>
+<!-- Centered Form Container -->
+<div class="w-full max-w-2xl bg-white border border-slate-200 rounded-2xl shadow-xl shadow-slate-200/60 overflow-hidden flex flex-col">
+<!-- Top Cyber Arena Hero Banner -->
+<div class="relative w-full h-44 bg-slate-900 overflow-hidden">
+<div class="w-full h-full bg-cover bg-center" data-alt="Futuristic cyber esports competition arena with neon cyan and emerald stadium stage lighting, audience silhouettes, dramatic spotlights, digital LED holographic displays, dark cinematic atmosphere, photorealistic 8k render." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDs-5x8OAMInbxvcVNvoeAciTSbxZONjrIaW2FSeQLvHOxxdCJRmK9KC5F73OGJAJEYpPT73o7kkHLWmz6FWlC0yPBEalVa1lxdmrMuFpxCw778-wGcU6W8G2nfJNOUdKQPjjX5HLyPlkSLUNSDUc_9PTksDuFt_LKAzZfarow6rJpE9S6Ah20-oDcSQlO_nRd_6fYFvYiCoxmgEcowZhUowSdHOfxFLsDE1ZiNGFcL')">
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/50 to-slate-900/30"></div>
+<!-- Overhead Category Badge -->
+<div class="absolute top-4 left-6 flex items-center gap-2">
+<span class="px-2.5 py-1 rounded-md bg-white/90 backdrop-blur-md text-emerald-800 font-label-sm text-label-sm uppercase tracking-wider font-semibold shadow-sm flex items-center gap-1 border border-white/60">
+<span class="material-symbols-outlined text-[14px] text-emerald-600">military_tech</span>
+            Single Elimination Setup
+          </span>
+</div>
+<!-- Banner Header Titles -->
+<div class="absolute bottom-4 left-6 right-6">
+<h1 class="font-headline-lg text-headline-lg text-white font-bold leading-tight drop-shadow-sm">Create New Tournament</h1>
+<p class="font-body-sm text-body-sm text-slate-200 mt-1">Configure structural parameters, calibrate seed ranks, and generate an active championship bracket tree.</p>
+</div>
+</div>
+<!-- Form Body -->
+<form class="p-6 md:p-8 flex flex-col gap-space-lg" onsubmit="event.preventDefault();">
+<!-- Tournament Name Input -->
+<div class="flex flex-col gap-2">
+<label class="font-label-sm text-label-sm uppercase tracking-wider text-slate-700 font-semibold flex items-center justify-between">
+<span>Tournament Title <span class="text-emerald-600">*</span></span>
+<span class="text-slate-400 font-body-sm text-[11px] font-normal">Required</span>
+</label>
+<div class="relative flex items-center">
+<div class="absolute left-3.5 flex items-center pointer-events-none text-slate-400">
+<span class="material-symbols-outlined text-[20px]">emoji_events</span>
+</div>
+<input class="w-full bg-slate-50 border border-slate-300 text-slate-900 placeholder:text-slate-400 font-body-md text-body-md pl-11 pr-4 py-3 rounded-lg outline-none focus:bg-white focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 transition-all font-medium" placeholder="e.g. Apex Masters Invitational 2025" required="" type="text" value="Apex Masters Invitational 2025">
+</div>
+</div>
+<!-- Split Grid: Category and Fixed Format -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+<!-- Category Selector -->
+<div class="flex flex-col gap-2">
+<label class="font-label-sm text-label-sm uppercase tracking-wider text-slate-700 font-semibold">Discipline / Category</label>
+<div class="relative flex items-center">
+<select class="w-full appearance-none bg-slate-50 border border-slate-300 text-slate-900 font-body-md text-body-md px-3.5 py-3 rounded-lg outline-none focus:bg-white focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 cursor-pointer transition-colors font-medium">
+<option selected="">Esports &amp; Gaming</option>
+<option>Traditional Sports</option>
+<option>Tabletop &amp; Board Games</option>
+<option>Community &amp; Custom</option>
+</select>
+<div class="absolute right-3 pointer-events-none text-slate-500 flex items-center">
+<span class="material-symbols-outlined text-[20px]">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Format Locked Indicator -->
+<div class="flex flex-col gap-2">
+<label class="font-label-sm text-label-sm uppercase tracking-wider text-slate-700 font-semibold">Tournament Format</label>
+<div class="flex items-center justify-between bg-slate-100/80 border border-slate-200 px-3.5 py-3 rounded-lg">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-emerald-600 text-[20px]">account_tree</span>
+<span class="font-label-lg text-label-lg text-slate-800 font-medium">Single Elimination</span>
+</div>
+<span class="font-label-sm text-label-sm uppercase tracking-widest px-2 py-0.5 rounded bg-slate-200 text-slate-600 font-bold">Fixed</span>
+</div>
+</div>
+</div>
+<!-- Segmented Bracket Size Selector -->
+<div class="flex flex-col gap-2.5">
+<div class="flex items-center justify-between">
+<label class="font-label-sm text-label-sm uppercase tracking-wider text-slate-700 font-semibold">Bracket Size / Competitors</label>
+<span class="font-body-sm text-body-sm text-slate-500">Tree auto-calculates depth</span>
+</div>
+<div class="grid grid-cols-3 gap-3">
+<!-- 4 Players Option -->
+<button class="group flex flex-col items-start p-3.5 rounded-lg bg-slate-100/70 hover:bg-slate-100 border border-slate-200 hover:border-slate-300 transition-all text-left" type="button">
+<span class="font-label-lg text-label-lg text-slate-800 group-hover:text-emerald-700 font-bold transition-colors">4 Players</span>
+<span class="font-body-sm text-body-sm text-slate-500 mt-1">2 Rounds</span>
+<span class="font-label-sm text-label-sm text-slate-400 mt-0.5">3 Matches</span>
+</button>
+<!-- 8 Players Option (SELECTED) -->
+<button class="relative flex flex-col items-start p-3.5 rounded-lg bg-emerald-600 text-white shadow-md shadow-emerald-600/25 border border-emerald-600 transition-all text-left ring-2 ring-emerald-600/20" type="button">
+<div class="w-full flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm font-bold text-white">8 Players</span>
+<span class="material-symbols-outlined text-[18px] text-white">check_circle</span>
+</div>
+<span class="font-label-md text-label-md text-emerald-100 mt-1 font-medium">3 Rounds</span>
+<span class="font-label-sm text-label-sm text-emerald-100/90 mt-0.5">7 Total Matches</span>
+</button>
+<!-- 16 Players Option -->
+<button class="group flex flex-col items-start p-3.5 rounded-lg bg-slate-100/70 hover:bg-slate-100 border border-slate-200 hover:border-slate-300 transition-all text-left" type="button">
+<span class="font-label-lg text-label-lg text-slate-800 group-hover:text-emerald-700 font-bold transition-colors">16 Players</span>
+<span class="font-body-sm text-body-sm text-slate-500 mt-1">4 Rounds</span>
+<span class="font-label-sm text-label-sm text-slate-400 mt-0.5">15 Total Matches</span>
+</button>
+</div>
+</div>
+<!-- Dynamic Participant Seeds Section -->
+<div class="flex flex-col gap-3 pt-2"><div class="flex items-center justify-between"><label class="font-label-sm text-label-sm uppercase tracking-wider text-slate-700 font-semibold flex items-center gap-1.5"><span class="material-symbols-outlined text-[18px] text-emerald-600">tune</span><span>Matchmaking &amp; Seeding Mode</span></label><span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold uppercase">3 Protocols Available</span></div><div class="grid grid-cols-1 sm:grid-cols-3 gap-3"><button id="modeRandomBtn" type="button" onclick="window.setSeedingMode &amp;&amp; window.setSeedingMode('random')" class="group flex flex-col items-start p-3.5 rounded-xl bg-slate-100/70 hover:bg-slate-100 border border-slate-200 hover:border-slate-300 transition-all text-left"><div class="w-full flex items-center justify-between mb-1.5"><span class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">casino</span></span><span class="status-check hidden material-symbols-outlined text-[18px] text-emerald-600">check_circle</span></div><span class="font-label-lg text-label-lg text-slate-900 group-hover:text-emerald-700 font-bold transition-colors">Random Draw</span><span class="font-label-sm text-label-sm text-slate-500 font-medium mb-1">(Automated)</span><span class="font-body-sm text-body-sm text-slate-500 leading-snug">Generates completely randomized opening round pairings and match seeds.</span></button><button id="modeSeededBtn" type="button" onclick="window.setSeedingMode &amp;&amp; window.setSeedingMode('seeded')" class="relative flex flex-col items-start p-3.5 rounded-xl bg-emerald-600 text-white shadow-md shadow-emerald-600/25 border border-emerald-600 transition-all text-left ring-2 ring-emerald-600/20"><div class="w-full flex items-center justify-between mb-1.5"><span class="w-8 h-8 rounded-lg bg-white/20 text-white flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">military_tech</span></span><span class="status-check material-symbols-outlined text-[18px] text-white">check_circle</span></div><span class="font-label-lg text-label-lg text-white font-bold">Standard Seeded</span><span class="font-label-sm text-label-sm text-emerald-100 font-medium mb-1">(Ranked)</span><span class="font-body-sm text-body-sm text-emerald-100/90 leading-snug">Pairs top seeds against lowest seeds (#1 vs #8, #2 vs #7).</span></button><button id="modeManualBtn" type="button" onclick="window.setSeedingMode &amp;&amp; window.setSeedingMode('manual')" class="group flex flex-col items-start p-3.5 rounded-xl bg-slate-100/70 hover:bg-slate-100 border border-slate-200 hover:border-slate-300 transition-all text-left"><div class="w-full flex items-center justify-between mb-1.5"><span class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">low_priority</span></span><span class="status-check hidden material-symbols-outlined text-[18px] text-emerald-600">check_circle</span></div><span class="font-label-lg text-label-lg text-slate-900 group-hover:text-emerald-700 font-bold transition-colors">Manual Matchmaking</span><span class="font-label-sm text-label-sm text-slate-500 font-medium mb-1">(Custom)</span><span class="font-body-sm text-body-sm text-slate-500 leading-snug">Full manual control to assign exact fixtures and drag-and-drop match pairings.</span></button></div><div id="randomProtocolBanner" class="hidden p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3"><div class="flex items-center gap-2.5"><span class="material-symbols-outlined text-emerald-600 text-[20px]">verified</span><div class="flex flex-col"><span class="font-label-md text-label-md text-slate-800 font-bold">Automated RNG Matchmaker</span><span class="font-body-sm text-body-sm text-slate-500">Cryptographically secure round-robin draw with tamper-evident seed hash.</span></div></div><div class="flex items-center gap-2"><span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-emerald-800 bg-emerald-100 border border-emerald-200 px-2.5 py-1 rounded-md font-semibold"><span class="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse"></span>Seed Hash: #RNG-749B</span><button type="button" id="rerollDrawBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-label-md text-label-md font-semibold transition-all shadow-sm hover:shadow"><span class="material-symbols-outlined text-[18px]">casino</span>Re-roll Random Matchups</button></div></div><div id="manualMatchmakingPanel" class="hidden flex flex-col gap-3 p-4 rounded-xl bg-slate-50 border border-slate-200"><div class="flex items-center justify-between border-b border-slate-200 pb-2"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-emerald-600 text-[20px]">account_tree</span><span class="font-headline-sm text-headline-sm text-slate-900 font-bold">Round of 8 Matchup Fixtures</span></div><span class="font-label-sm text-label-sm text-slate-500 font-medium">Quarterfinals Setup</span></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-3"><div class="p-3 bg-white border border-slate-200 rounded-lg shadow-sm flex flex-col gap-2"><div class="flex items-center justify-between"><span class="font-label-sm text-label-sm text-emerald-700 font-bold uppercase tracking-wider">Match 1</span><span class="font-label-sm text-label-sm text-slate-400">Fixture A</span></div><div class="flex items-center gap-2"><span class="w-6 h-6 rounded bg-emerald-100 text-emerald-800 font-label-sm text-label-sm font-bold flex items-center justify-center">#1</span><span class="font-body-md text-body-md text-slate-900 font-medium truncate flex-1">Team Liquid / Apex</span></div><div class="flex items-center justify-center my-0.5"><span class="font-label-sm text-label-sm text-slate-400 font-bold uppercase tracking-widest px-2 py-0.5 rounded bg-slate-100">VS</span></div><div class="flex items-center gap-2"><span class="w-6 h-6 rounded bg-emerald-50 text-emerald-700 font-label-sm text-label-sm font-bold flex items-center justify-center">#8</span><span class="font-body-md text-body-md text-slate-900 font-medium truncate flex-1">100 Thieves / Spectre</span></div></div><div class="p-3 bg-white border border-slate-200 rounded-lg shadow-sm flex flex-col gap-2"><div class="flex items-center justify-between"><span class="font-label-sm text-label-sm text-emerald-700 font-bold uppercase tracking-wider">Match 2</span><span class="font-label-sm text-label-sm text-slate-400">Fixture B</span></div><div class="flex items-center gap-2"><span class="w-6 h-6 rounded bg-emerald-50 text-emerald-700 font-label-sm text-label-sm font-bold flex items-center justify-center">#4</span><span class="font-body-md text-body-md text-slate-900 font-medium truncate flex-1">Fnatic / Viper</span></div><div class="flex items-center justify-center my-0.5"><span class="font-label-sm text-label-sm text-slate-400 font-bold uppercase tracking-widest px-2 py-0.5 rounded bg-slate-100">VS</span></div><div class="flex items-center gap-2"><span class="w-6 h-6 rounded bg-emerald-50 text-emerald-700 font-label-sm text-label-sm font-bold flex items-center justify-center">#5</span><span class="font-body-md text-body-md text-slate-900 font-medium truncate flex-1">Natus Vincere / Phantom</span></div></div><div class="p-3 bg-white border border-slate-200 rounded-lg shadow-sm flex flex-col gap-2"><div class="flex items-center justify-between"><span class="font-label-sm text-label-sm text-emerald-700 font-bold uppercase tracking-wider">Match 3</span><span class="font-label-sm text-label-sm text-slate-400">Fixture C</span></div><div class="flex items-center gap-2"><span class="w-6 h-6 rounded bg-emerald-50 text-emerald-700 font-label-sm text-label-sm font-bold flex items-center justify-center">#2</span><span class="font-body-md text-body-md text-slate-900 font-medium truncate flex-1">Cloud9 / Mirage</span></div><div class="flex items-center justify-center my-0.5"><span class="font-label-sm text-label-sm text-slate-400 font-bold uppercase tracking-widest px-2 py-0.5 rounded bg-slate-100">VS</span></div><div class="flex items-center gap-2"><span class="w-6 h-6 rounded bg-emerald-50 text-emerald-700 font-label-sm text-label-sm font-bold flex items-center justify-center">#7</span><span class="font-body-md text-body-md text-slate-900 font-medium truncate flex-1">FaZe Clan / Ghost</span></div></div><div class="p-3 bg-white border border-slate-200 rounded-lg shadow-sm flex flex-col gap-2"><div class="flex items-center justify-between"><span class="font-label-sm text-label-sm text-emerald-700 font-bold uppercase tracking-wider">Match 4</span><span class="font-label-sm text-label-sm text-slate-400">Fixture D</span></div><div class="flex items-center gap-2"><span class="w-6 h-6 rounded bg-emerald-50 text-emerald-700 font-label-sm text-label-sm font-bold flex items-center justify-center">#3</span><span class="font-body-md text-body-md text-slate-900 font-medium truncate flex-1">Sentinels / Strike</span></div><div class="flex items-center justify-center my-0.5"><span class="font-label-sm text-label-sm text-slate-400 font-bold uppercase tracking-widest px-2 py-0.5 rounded bg-slate-100">VS</span></div><div class="flex items-center gap-2"><span class="w-6 h-6 rounded bg-emerald-50 text-emerald-700 font-label-sm text-label-sm font-bold flex items-center justify-center">#6</span><span class="font-body-md text-body-md text-slate-900 font-medium truncate flex-1">G2 Esports / Blitz</span></div></div></div></div></div><div class="flex flex-col gap-3 pt-2">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-1">
+<div>
+<div class="flex items-center gap-2">
+<h2 class="font-headline-sm text-headline-sm text-slate-900 font-bold">Participant Seeds</h2>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold">8/8 Assigned</span>
+</div>
+<p class="font-body-sm text-body-sm text-slate-500 mt-0.5">Rank 1 matches against Rank 8 in initial stage</p>
+</div>
+<button class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 font-label-md text-label-md transition-all font-semibold self-start sm:self-auto hover:shadow-sm active:scale-[0.99]" id="shuffleBtn" type="button"><span class="material-symbols-outlined text-[18px] text-emerald-600">shuffle</span><span>Randomize Matchups</span></button>
+</div>
+<!-- Seeds Rows List -->
+<div class="flex flex-col gap-2" id="seedList">
+<!-- Row 1 -->
+<div class="flex items-center gap-2 p-1.5 bg-slate-50 border border-slate-200 rounded-lg hover:border-slate-300 hover:bg-slate-100/60 transition-colors">
+<div class="cursor-grab text-slate-400 hover:text-slate-600 flex items-center px-1">
+<span class="material-symbols-outlined text-[20px]">drag_indicator</span>
+</div>
+<div class="w-8 h-8 rounded bg-emerald-100 text-emerald-800 border border-emerald-300 flex items-center justify-center font-label-md text-label-md font-bold">#1</div>
+<input class="flex-1 bg-white border border-slate-200 text-slate-900 font-body-md text-body-md px-3 py-2 rounded outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 font-medium" type="text" value="Team Liquid / Apex">
+<button class="w-8 h-8 rounded flex items-center justify-center text-slate-400 hover:text-red-600 hover:bg-red-50 transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<!-- Row 2 -->
+<div class="flex items-center gap-2 p-1.5 bg-slate-50 border border-slate-200 rounded-lg hover:border-slate-300 hover:bg-slate-100/60 transition-colors">
+<div class="cursor-grab text-slate-400 hover:text-slate-600 flex items-center px-1">
+<span class="material-symbols-outlined text-[20px]">drag_indicator</span>
+</div>
+<div class="w-8 h-8 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center justify-center font-label-md text-label-md font-bold">#2</div>
+<input class="flex-1 bg-white border border-slate-200 text-slate-900 font-body-md text-body-md px-3 py-2 rounded outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 font-medium" type="text" value="Cloud9 / Mirage">
+<button class="w-8 h-8 rounded flex items-center justify-center text-slate-400 hover:text-red-600 hover:bg-red-50 transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<!-- Row 3 -->
+<div class="flex items-center gap-2 p-1.5 bg-slate-50 border border-slate-200 rounded-lg hover:border-slate-300 hover:bg-slate-100/60 transition-colors">
+<div class="cursor-grab text-slate-400 hover:text-slate-600 flex items-center px-1">
+<span class="material-symbols-outlined text-[20px]">drag_indicator</span>
+</div>
+<div class="w-8 h-8 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center justify-center font-label-md text-label-md font-bold">#3</div>
+<input class="flex-1 bg-white border border-slate-200 text-slate-900 font-body-md text-body-md px-3 py-2 rounded outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 font-medium" type="text" value="Sentinels / Strike">
+<button class="w-8 h-8 rounded flex items-center justify-center text-slate-400 hover:text-red-600 hover:bg-red-50 transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<!-- Row 4 -->
+<div class="flex items-center gap-2 p-1.5 bg-slate-50 border border-slate-200 rounded-lg hover:border-slate-300 hover:bg-slate-100/60 transition-colors">
+<div class="cursor-grab text-slate-400 hover:text-slate-600 flex items-center px-1">
+<span class="material-symbols-outlined text-[20px]">drag_indicator</span>
+</div>
+<div class="w-8 h-8 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center justify-center font-label-md text-label-md font-bold">#4</div>
+<input class="flex-1 bg-white border border-slate-200 text-slate-900 font-body-md text-body-md px-3 py-2 rounded outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 font-medium" type="text" value="Fnatic / Viper">
+<button class="w-8 h-8 rounded flex items-center justify-center text-slate-400 hover:text-red-600 hover:bg-red-50 transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<!-- Row 5 -->
+<div class="flex items-center gap-2 p-1.5 bg-slate-50 border border-slate-200 rounded-lg hover:border-slate-300 hover:bg-slate-100/60 transition-colors">
+<div class="cursor-grab text-slate-400 hover:text-slate-600 flex items-center px-1">
+<span class="material-symbols-outlined text-[20px]">drag_indicator</span>
+</div>
+<div class="w-8 h-8 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center justify-center font-label-md text-label-md font-bold">#5</div>
+<input class="flex-1 bg-white border border-slate-200 text-slate-900 font-body-md text-body-md px-3 py-2 rounded outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 font-medium" type="text" value="Natus Vincere / Phantom">
+<button class="w-8 h-8 rounded flex items-center justify-center text-slate-400 hover:text-red-600 hover:bg-red-50 transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<!-- Row 6 -->
+<div class="flex items-center gap-2 p-1.5 bg-slate-50 border border-slate-200 rounded-lg hover:border-slate-300 hover:bg-slate-100/60 transition-colors">
+<div class="cursor-grab text-slate-400 hover:text-slate-600 flex items-center px-1">
+<span class="material-symbols-outlined text-[20px]">drag_indicator</span>
+</div>
+<div class="w-8 h-8 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center justify-center font-label-md text-label-md font-bold">#6</div>
+<input class="flex-1 bg-white border border-slate-200 text-slate-900 font-body-md text-body-md px-3 py-2 rounded outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 font-medium" type="text" value="G2 Esports / Blitz">
+<button class="w-8 h-8 rounded flex items-center justify-center text-slate-400 hover:text-red-600 hover:bg-red-50 transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<!-- Row 7 -->
+<div class="flex items-center gap-2 p-1.5 bg-slate-50 border border-slate-200 rounded-lg hover:border-slate-300 hover:bg-slate-100/60 transition-colors">
+<div class="cursor-grab text-slate-400 hover:text-slate-600 flex items-center px-1">
+<span class="material-symbols-outlined text-[20px]">drag_indicator</span>
+</div>
+<div class="w-8 h-8 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center justify-center font-label-md text-label-md font-bold">#7</div>
+<input class="flex-1 bg-white border border-slate-200 text-slate-900 font-body-md text-body-md px-3 py-2 rounded outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 font-medium" type="text" value="FaZe Clan / Ghost">
+<button class="w-8 h-8 rounded flex items-center justify-center text-slate-400 hover:text-red-600 hover:bg-red-50 transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<!-- Row 8 -->
+<div class="flex items-center gap-2 p-1.5 bg-slate-50 border border-slate-200 rounded-lg hover:border-slate-300 hover:bg-slate-100/60 transition-colors">
+<div class="cursor-grab text-slate-400 hover:text-slate-600 flex items-center px-1">
+<span class="material-symbols-outlined text-[20px]">drag_indicator</span>
+</div>
+<div class="w-8 h-8 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center justify-center font-label-md text-label-md font-bold">#8</div>
+<input class="flex-1 bg-white border border-slate-200 text-slate-900 font-body-md text-body-md px-3 py-2 rounded outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 font-medium" type="text" value="100 Thieves / Spectre">
+<button class="w-8 h-8 rounded flex items-center justify-center text-slate-400 hover:text-red-600 hover:bg-red-50 transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Match Rules & Deciders Toggles -->
+<div class="flex flex-col gap-3 pt-2">
+<label class="font-label-sm text-label-sm uppercase tracking-wider text-slate-700 font-semibold">Rules &amp; Deciders</label>
+<div class="flex flex-col gap-2">
+<!-- Toggle 1: Consolation Match -->
+<label class="flex items-center justify-between p-3.5 bg-slate-50 hover:bg-slate-100/80 border border-slate-200 rounded-lg cursor-pointer transition-colors">
+<div class="flex flex-col pr-4">
+<span class="font-label-lg text-label-lg text-slate-900 font-medium">Third-Place Consolation Match</span>
+<span class="font-body-sm text-body-sm text-slate-500">Generates an extra bronze decider fixture between semifinal runners-up.</span>
+</div>
+<div class="relative inline-flex items-center shrink-0">
+<input checked="" class="sr-only peer" type="checkbox">
+<div class="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all after:shadow-sm peer-checked:bg-emerald-600"></div>
+</div>
+</label>
+<!-- Toggle 2: Grand Finals Bo3 -->
+<label class="flex items-center justify-between p-3.5 bg-slate-50 hover:bg-slate-100/80 border border-slate-200 rounded-lg cursor-pointer transition-colors">
+<div class="flex flex-col pr-4">
+<span class="font-label-lg text-label-lg text-slate-900 font-medium">Best-of-Three (Bo3) Grand Final</span>
+<span class="font-body-sm text-body-sm text-slate-500">Championship round requires 2 game victories to claim title.</span>
+</div>
+<div class="relative inline-flex items-center shrink-0">
+<input checked="" class="sr-only peer" type="checkbox">
+<div class="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all after:shadow-sm peer-checked:bg-emerald-600"></div>
+</div>
+</label>
+</div>
+</div>
+<!-- Submit & Telemetry Action -->
+<div class="flex flex-col gap-3 pt-4">
+<a class="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-700 hover:to-emerald-600 text-white font-headline-sm text-headline-sm py-4 rounded-xl shadow-lg shadow-emerald-600/30 hover:shadow-xl hover:shadow-emerald-600/40 transition-all transform active:scale-[0.99] text-center font-bold" data-path="brackets" href="#">
+<span class="material-symbols-outlined text-[24px]">account_tree</span>
+            Generate Championship Bracket
+          </a>
+<div class="flex items-center justify-center gap-1.5 text-slate-500 text-center">
+<span class="material-symbols-outlined text-[16px] text-emerald-600">verified_user</span>
+<span class="font-body-sm text-body-sm">Brackets can be freely edited, shared, and scored after generation.</span>
+</div>
+</div>
+</form>
+</div>
+</div>
+<script>
+    // Micro-interaction for Seed Shuffling
+    document.getElementById('shuffleBtn')?.addEventListener('click', function() {
+      const container = document.getElementById('seedList');
+      if (!container) return;
+      const rows = Array.from(container.children);
+      const inputs = rows.map(r => r.querySelector('input'));
+      const values = inputs.map(i => i.value);
+      
+      // Shuffle values array
+      for (let i = values.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [values[i], values[j]] = [values[j], values[i]];
+      }
+      
+      // Reassign with brief micro-animation
+      inputs.forEach((input, index) => {
+        input.classList.add('opacity-40');
+        setTimeout(() => {
+          input.value = values[index];
+          input.classList.remove('opacity-40');
+        }, 150);
+      });
+    });
+  </script>
+</div></main><footer class="w-full bg-slate-100 border-t border-slate-200 mt-space-xl py-space-xl"><div class="max-w-7xl mx-auto px-margin flex flex-col md:flex-row items-center justify-between gap-gutter"><div class="flex items-center gap-space-sm"><div class="w-7 h-7 rounded-lg bg-emerald-50 border border-emerald-200 flex items-center justify-center"><span class="material-symbols-outlined text-emerald-600 text-[16px]">account_tree</span></div><span class="font-label-lg text-label-lg text-slate-900 uppercase tracking-wider font-bold">Bracket<span class="text-emerald-600">Maker</span> Core</span><span class="font-body-sm text-body-sm text-slate-500 ml-space-xs">© 2025 All bracket operations active.</span></div><div class="flex items-center gap-space-lg"><a class="font-body-sm text-body-sm text-slate-600 hover:text-slate-900 transition-colors font-medium" data-path="tournaments" href="#">Active Tournaments</a><a class="font-body-sm text-body-sm text-slate-600 hover:text-slate-900 transition-colors font-medium" data-path="brackets" href="#">Bracket Engine</a><a class="font-body-sm text-body-sm text-slate-600 hover:text-slate-900 transition-colors font-medium" data-path="rules-and-tools" href="#">Rules &amp; Regulations</a><span class="inline-flex items-center gap-1.5 font-label-sm text-label-sm text-emerald-700 uppercase tracking-widest bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full font-bold"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>Real-time Telemetry</span></div></div></footer>
+
+</body></html>

@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="web_standard" name="shell-type"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+    @layer base {
+      html, body { margin: 0; padding: 0; }
+      body { overscroll-behavior: none; }
+      main > :first-child { margin-top: 0 !important; }
+      main > :last-child { margin-bottom: 0 !important; }
+    }
+    ::-webkit-scrollbar { display: none; }
+  </style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "surface-bright": "#faf8ff",
+          "surface-tint": "#006c4a",
+          "tertiary-container": "#a36700",
+          "secondary-container": "#76dcff",
+          "error": "#ba1a1a",
+          "on-tertiary-fixed": "#2a1700",
+          "on-secondary-fixed-variant": "#004e61",
+          "outline-variant": "#bccac0",
+          "surface-container-lowest": "#ffffff",
+          "on-secondary": "#ffffff",
+          "on-secondary-container": "#006077",
+          "inverse-on-surface": "#eef0ff",
+          "on-secondary-fixed": "#001f28",
+          "surface-variant": "#dae2fd",
+          "surface-container-highest": "#dae2fd",
+          "on-primary-fixed": "#002114",
+          "secondary-fixed-dim": "#6cd3f7",
+          "on-primary": "#ffffff",
+          "tertiary-fixed-dim": "#ffb95f",
+          "surface-container-high": "#e2e7ff",
+          "primary-fixed-dim": "#68dba9",
+          "on-background": "#131b2e",
+          "surface-container-low": "#f2f3ff",
+          "primary-fixed": "#85f8c4",
+          "on-primary-fixed-variant": "#005137",
+          "background": "#faf8ff",
+          "on-surface-variant": "#3d4a42",
+          "inverse-surface": "#283044",
+          "primary": "#006948",
+          "primary-container": "#00855d",
+          "surface-container": "#eaedff",
+          "tertiary-fixed": "#ffddb8",
+          "secondary": "#006780",
+          "on-error": "#ffffff",
+          "on-error-container": "#93000a",
+          "on-tertiary-fixed-variant": "#653e00",
+          "secondary-fixed": "#b7eaff",
+          "error-container": "#ffdad6",
+          "surface": "#faf8ff",
+          "on-surface": "#131b2e",
+          "surface-dim": "#d2d9f4",
+          "on-tertiary": "#ffffff",
+          "outline": "#6d7a72",
+          "tertiary": "#825100",
+          "inverse-primary": "#68dba9",
+          "on-primary-container": "#f5fff7",
+          "on-tertiary-container": "#fffbff"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "gutter-mobile": "0.75rem",
+          "gutter": "1.25rem",
+          "margin": "2rem",
+          "space-xl": "2.5rem",
+          "margin-mobile": "1rem",
+          "space-sm": "0.5rem",
+          "space-lg": "1.5rem",
+          "space-md": "1rem",
+          "space-xs": "0.25rem"
+        },
+        "fontFamily": {
+          "body-md": ["Hanken Grotesk"],
+          "body-sm": ["Hanken Grotesk"],
+          "headline-md": ["Space Grotesk"],
+          "headline-sm": ["Space Grotesk"],
+          "headline-lg": ["Space Grotesk"],
+          "body-lg": ["Hanken Grotesk"],
+          "label-sm": ["JetBrains Mono"],
+          "display-lg": ["Space Grotesk"],
+          "label-md": ["JetBrains Mono"],
+          "headline-xl-mobile": ["Space Grotesk"],
+          "display-lg-mobile": ["Space Grotesk"],
+          "headline-xl": ["Space Grotesk"]
+        },
+        "fontSize": {
+          "body-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" }],
+          "body-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "400" }],
+          "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+          "headline-sm": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "600" }],
+          "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+          "body-lg": ["18px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "400" }],
+          "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+          "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.03em", "fontWeight": "700" }],
+          "label-md": ["13px", { "lineHeight": "18px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+          "headline-xl-mobile": ["26px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+          "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+          "headline-xl": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+        }
+      }
+    }
+  };
+</script>
+</head>
+<body class="bg-surface font-body-md text-on-surface antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- Navigation Header -->
+<header class="fixed top-0 w-full z-50 bg-surface-container-lowest/95 backdrop-blur-xl border-b border-outline-variant/30 shadow-sm">
+<div class="h-16 max-w-7xl mx-auto px-gutter flex items-center justify-between gap-gutter">
+<div class="flex items-center gap-space-lg">
+<a class="flex items-center gap-space-sm group" data-path="tournament-registration" href="#">
+<div class="w-9 h-9 rounded-lg bg-surface-container-low border border-outline-variant/40 flex items-center justify-center group-hover:border-primary transition-all">
+<span class="material-symbols-outlined text-primary text-[22px]">account_tree</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm uppercase tracking-wider text-on-surface leading-none">Bracket<span class="text-primary">Maker</span></span>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-outline">Esports Engine</span>
+</div>
+</a>
+<nav class="hidden lg:flex items-center gap-space-xs" data-active-classes="bg-surface-container-high text-primary font-semibold font-label-md text-label-md px-3.5 py-1.5 rounded-lg" data-inactive-classes="font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low px-3.5 py-1.5 rounded-lg transition-colors">
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low px-3.5 py-1.5 rounded-lg transition-colors" data-path="tournaments" href="#">Tournaments</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low px-3.5 py-1.5 rounded-lg transition-colors" data-path="brackets" href="#">Brackets</a>
+<a aria-current="page" class="transition-colors bg-surface-container-high text-primary font-semibold font-label-md text-label-md px-3.5 py-1.5 rounded-lg" data-path="live-match-scoreboard" href="#">Live Match / Scoreboard</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low px-3.5 py-1.5 rounded-lg transition-colors" data-path="tournament-registration" href="#">Registration</a>
+</nav>
+</div>
+<div class="flex items-center gap-space-md">
+<div class="relative hidden md:flex items-center w-56">
+<span class="material-symbols-outlined text-outline absolute left-3 pointer-events-none text-[18px]">search</span>
+<input class="w-full bg-surface-container-low text-on-surface placeholder:text-outline font-body-sm text-body-sm pl-9 pr-3 py-1.5 rounded-lg border border-outline-variant/40 outline-none focus:bg-surface-container-lowest focus:border-primary transition-all" placeholder="Search matches, teams..." type="text"/>
+</div>
+<div class="inline-flex items-center gap-space-xs bg-surface-container-low px-2.5 py-1 rounded-lg border border-outline-variant/30">
+<span class="material-symbols-outlined text-tertiary text-[16px]">toll</span>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">1,250 BKT</span>
+</div>
+<div class="flex items-center gap-space-xs pl-1">
+<button class="w-9 h-9 rounded-lg bg-surface-container-low hover:bg-surface-container border border-outline-variant/30 flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors relative" type="button">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-secondary"></span>
+</button>
+<a class="flex items-center" data-path="user-profile" href="#">
+<div class="w-8 h-8 rounded-full bg-primary hover:bg-primary-container text-on-primary flex items-center justify-center transition-colors shadow-sm">
+<span class="material-symbols-outlined text-on-primary text-[18px]">person</span>
+</div>
+</a>
+</div>
+</div>
+</div>
+</header>
+<main class="w-full pt-16 bg-surface min-h-screen"><div class="flex flex-col w-full">
+<!-- Dynamic Match Atmosphere Backdrop Glow -->
+<div class="relative w-full max-w-7xl mx-auto px-gutter py-space-md">
+<!-- Top Match Header Bar & Live Broadcast Banner -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-sm bg-surface-container-lowest p-space-md rounded-xl shadow-sm mb-space-md">
+<!-- Breadcrumb & Tournament Context -->
+<div class="flex items-center flex-wrap gap-space-xs font-label-md text-label-md">
+<a class="text-secondary hover:text-primary transition-colors font-semibold flex items-center gap-1" href="#">
+<span class="material-symbols-outlined text-sm">emoji_events</span>
+          Apex Masters 2025
+        </a>
+<span class="text-outline">/</span>
+<span class="text-on-surface-variant">Quarterfinal Match 03 (Best of 3)</span>
+<span class="text-outline">/</span>
+<span class="bg-surface-container text-on-surface-variant font-label-sm text-label-sm px-2 py-0.5 rounded font-medium">Server: Frankfurt 02</span>
+</div>
+<!-- Live Broadcast Badge & Telemetry Controls -->
+<div class="flex items-center flex-wrap gap-space-sm">
+<div class="inline-flex items-center gap-2 bg-error-container text-on-error-container font-label-sm text-label-sm px-3 py-1 rounded-full font-bold tracking-wider">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-error opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-error"></span>
+</span>
+          LIVE BROADCAST • MAP 2 OF 3
+        </div>
+<div class="inline-flex items-center bg-surface-container p-1 rounded-lg gap-1">
+<button class="px-2.5 py-1 text-label-sm font-label-sm bg-surface-container-lowest text-primary rounded font-semibold shadow-xs flex items-center gap-1" id="viewStatsBtn">
+<span class="material-symbols-outlined text-[15px]">analytics</span> Live Stats
+          </button>
+<button class="px-2.5 py-1 text-label-sm font-label-sm text-on-surface-variant hover:text-on-surface rounded font-medium flex items-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-[15px]">videocam</span> 4K Feed
+          </button>
+<button class="px-2.5 py-1 text-label-sm font-label-sm text-on-surface-variant hover:text-on-surface rounded font-medium flex items-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-[15px]">radar</span> Radar
+          </button>
+</div>
+</div>
+</div>
+<!-- Active Spike / Round Status Strip -->
+<div class="flex items-center justify-between bg-surface-container-low px-space-md py-2 rounded-lg mb-space-md shadow-xs">
+<div class="flex items-center gap-space-sm">
+<span class="flex items-center justify-center w-6 h-6 rounded bg-error/15 text-error">
+<span class="material-symbols-outlined text-sm animate-pulse">timer</span>
+</span>
+<span class="font-headline-sm text-headline-sm text-on-surface tracking-tight">Round 18 / 24</span>
+<span class="text-outline">•</span>
+<span class="font-label-md text-label-md text-error font-bold flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-error animate-ping"></span>
+          Spike Planted (0:24) — Site B
+        </span>
+</div>
+<div class="hidden sm:flex items-center gap-space-md font-label-sm text-label-sm text-on-surface-variant">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-xs text-primary">bolt</span> 128 Tickrate High Precision</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-xs text-tertiary">groups</span> 142.8k Spectators</span>
+</div>
+</div>
+<!-- MAIN SCOREBOARD HERO SECTION -->
+<div class="bg-surface-container-lowest rounded-2xl shadow-md p-space-md lg:p-space-lg mb-space-lg relative overflow-hidden">
+<!-- Ambient Glow Behind Scores -->
+<div class="absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-48 bg-primary/10 rounded-full blur-3xl pointer-events-none"></div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-md items-center relative z-10">
+<!-- LEFT: TEAM STRIKE -->
+<div class="lg:col-span-4 flex flex-col items-center lg:items-start text-center lg:text-left">
+<div class="flex items-center gap-space-md mb-space-sm">
+<div class="relative">
+<img class="w-20 h-20 rounded-2xl object-cover shadow-sm bg-surface-container-high" data-alt="High-contrast esports team portrait of captain EchoStrike wearing a sleek emerald and white jersey with a subtle cybernetic headset under soft tournament lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGPCsw-Era8gNi5HtHo8kRmzOMGZxiAU6H66xXR1BzUPfZn6SkJRo5-zt-xaCd89OSjwRwZLRkJbKpeRzFmdKb2nNY6X5MXhl5K2sYhKryPIqNcqC6T8nznaF3s478hxsr-3unyYgM2pKS3Z4T9FPUf9ggYLNWy825etuQ050ycQweJnVS9I-vJGwBl1ygQMBcbS_3TflqpEk6IzmCLM6ALcE_JwN1mzOAdM6aY5TK"/>
+<span class="absolute -bottom-2 -right-2 bg-primary text-on-primary font-label-sm text-label-sm px-2 py-0.5 rounded-full font-bold shadow-xs">#03 SEED</span>
+</div>
+<div>
+<div class="flex items-center gap-2 justify-center lg:justify-start">
+<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight leading-none">Team Strike</h2>
+<span class="bg-surface-container font-label-sm text-label-sm text-on-surface-variant px-1.5 py-0.5 rounded">EU</span>
+</div>
+<p class="font-label-md text-label-md text-primary font-semibold mt-0.5">Capt. EchoStrike_Val</p>
+<div class="flex items-center gap-1.5 mt-1 justify-center lg:justify-start">
+<span class="bg-primary/10 text-primary font-label-sm text-label-sm px-2 py-0.5 rounded font-semibold">Duelist • Jett</span>
+<span class="bg-surface-container text-on-surface-variant font-label-sm text-label-sm px-1.5 py-0.5 rounded">Immortal 3</span>
+</div>
+</div>
+</div>
+<!-- Tactical State Strip -->
+<div class="w-full bg-surface-container-low p-space-sm rounded-xl flex items-center justify-between text-left shadow-xs">
+<div>
+<div class="font-label-sm text-label-sm text-outline uppercase font-semibold">Live Loadout</div>
+<div class="font-body-sm text-body-sm font-semibold text-on-surface">100 HP • 50 Shield</div>
+</div>
+<div class="text-right">
+<div class="font-label-sm text-label-sm text-outline uppercase font-semibold">Economy State</div>
+<div class="font-body-sm text-body-sm font-semibold text-primary">Full Buy ($4,850)</div>
+</div>
+</div>
+<div class="mt-2 text-left font-label-sm text-label-sm text-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">check_circle</span>
+            Map 1 (Haven): Won 13 — 9
+          </div>
+</div>
+<!-- CENTER SCORE HUB -->
+<div class="lg:col-span-4 flex flex-col items-center justify-center my-space-sm lg:my-0">
+<div class="font-label-md text-label-md uppercase tracking-wider text-outline font-semibold mb-1">
+            Series Lead
+          </div>
+<!-- Series Pips -->
+<div class="flex items-center gap-2 mb-space-xs font-headline-sm text-headline-sm font-bold text-on-surface">
+<span class="text-primary">1</span>
+<span class="text-outline">—</span>
+<span class="text-on-surface-variant">0</span>
+</div>
+<!-- Massive Live Map Score Display -->
+<div class="flex items-center justify-center gap-space-lg w-full py-space-xs">
+<div class="flex flex-col items-center">
+<span class="font-display-lg text-display-lg font-bold text-primary tracking-tighter">9</span>
+<span class="font-label-sm text-label-sm uppercase font-semibold text-primary">Defenders</span>
+</div>
+<div class="flex flex-col items-center px-space-xs">
+<span class="bg-surface-container text-on-surface font-label-md text-label-md px-3 py-1 rounded-full uppercase tracking-wider font-bold shadow-xs">
+                VS
+              </span>
+<div class="font-label-sm text-label-sm text-outline mt-1 font-mono">ASCENT</div>
+</div>
+<div class="flex flex-col items-center">
+<span class="font-display-lg text-display-lg font-bold text-on-surface tracking-tighter">8</span>
+<span class="font-label-sm text-label-sm uppercase font-semibold text-on-surface-variant">Attackers</span>
+</div>
+</div>
+<!-- Round Win Pips (Last 12 rounds) -->
+<div class="flex flex-col items-center gap-1 mt-space-xs w-full max-w-xs">
+<div class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Round History</div>
+<div class="grid grid-cols-12 gap-1 w-full p-1.5 bg-surface-container-low rounded-lg shadow-xs">
+<!-- R1-17 Pips -->
+<span class="h-3 rounded-xs bg-primary flex items-center justify-center text-[8px] text-on-primary font-mono" title="R7 Defuse">✓</span>
+<span class="h-3 rounded-xs bg-error flex items-center justify-center text-[8px] text-on-error font-mono" title="R8 Elim">✕</span>
+<span class="h-3 rounded-xs bg-primary flex items-center justify-center text-[8px] text-on-primary font-mono" title="R9 Defuse">✓</span>
+<span class="h-3 rounded-xs bg-primary flex items-center justify-center text-[8px] text-on-primary font-mono" title="R10 Elim">✓</span>
+<span class="h-3 rounded-xs bg-error flex items-center justify-center text-[8px] text-on-error font-mono" title="R11 Spike">✕</span>
+<span class="h-3 rounded-xs bg-error flex items-center justify-center text-[8px] text-on-error font-mono" title="R12 Elim">✕</span>
+<!-- Side Switch -->
+<span class="h-3 rounded-xs bg-primary flex items-center justify-center text-[8px] text-on-primary font-mono" title="R13 Elim">✓</span>
+<span class="h-3 rounded-xs bg-primary flex items-center justify-center text-[8px] text-on-primary font-mono" title="R14 Elim">✓</span>
+<span class="h-3 rounded-xs bg-error flex items-center justify-center text-[8px] text-on-error font-mono" title="R15 Defuse">✕</span>
+<span class="h-3 rounded-xs bg-error flex items-center justify-center text-[8px] text-on-error font-mono" title="R16 Elim">✕</span>
+<span class="h-3 rounded-xs bg-primary flex items-center justify-center text-[8px] text-on-primary font-mono" title="R17 Clutch">✓</span>
+<!-- Active Round 18 -->
+<span class="h-3 rounded-xs bg-tertiary-container animate-pulse flex items-center justify-center text-[8px] text-on-tertiary-container font-mono" title="Active">●</span>
+</div>
+</div>
+<!-- Quick Action Spectate Buttons -->
+<div class="flex items-center gap-space-xs mt-space-sm">
+<button class="bg-primary hover:bg-primary-container text-on-primary font-label-sm text-label-sm px-3.5 py-1.5 rounded-lg font-semibold shadow-sm transition-all flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">view_in_ar</span> 3D Arena Spectator
+            </button>
+<button class="bg-surface-container hover:bg-surface-container-high text-on-surface font-label-sm text-label-sm px-3 py-1.5 rounded-lg font-semibold transition-all flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">headset_mic</span> Comms Listen-In
+            </button>
+</div>
+</div>
+<!-- RIGHT: PHANTOM GUARD -->
+<div class="lg:col-span-4 flex flex-col items-center lg:items-end text-center lg:text-right">
+<div class="flex items-center flex-row-reverse lg:flex-row gap-space-md mb-space-sm">
+<div class="text-right">
+<div class="flex items-center gap-2 justify-end">
+<span class="bg-surface-container font-label-sm text-label-sm text-on-surface-variant px-1.5 py-0.5 rounded">NA</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight leading-none">Phantom Guard</h2>
+</div>
+<p class="font-label-md text-label-md text-secondary font-semibold mt-0.5">Capt. NovaKev</p>
+<div class="flex items-center gap-1.5 mt-1 justify-end">
+<span class="bg-surface-container text-on-surface-variant font-label-sm text-label-sm px-1.5 py-0.5 rounded">Radiant #14</span>
+<span class="bg-secondary-container/30 text-on-secondary-fixed-variant font-label-sm text-label-sm px-2 py-0.5 rounded font-semibold">Initiator • Sova</span>
+</div>
+</div>
+<div class="relative">
+<img class="w-20 h-20 rounded-2xl object-cover shadow-sm bg-surface-container-high" data-alt="Dynamic portrait of esports player NovaKev wearing an indigo tactical gaming jersey in an esports arena arena with blue and white team lighting accents" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6xPRdxuUgniT7rxpbzdKBx-3GbzUL8mzBHuJBZS28kIJ1IHNQMhsMM0ie8lqiecyhjBluiwAGCY6emJz_iHw-XjC1O1ALTzu4-6pmdV19EePVs70sTmpRAHCoAJc3_uFLb7snnObVHsvsV8MxYbGsGSL25IT9BXeyJDsGGftsk8ZJdg-WUicy9nzturNlwAx0BVZOnsHVQBWf9G6JflxoS_Si2_OkU5N0rHgw9b6a"/>
+<span class="absolute -bottom-2 -left-2 bg-secondary text-on-secondary font-label-sm text-label-sm px-2 py-0.5 rounded-full font-bold shadow-xs">#06 SEED</span>
+</div>
+</div>
+<!-- Tactical State Strip -->
+<div class="w-full bg-surface-container-low p-space-sm rounded-xl flex items-center justify-between text-left shadow-xs">
+<div>
+<div class="font-label-sm text-label-sm text-outline uppercase font-semibold">Live Loadout</div>
+<div class="font-body-sm text-body-sm font-semibold text-on-surface">85 HP • 25 Shield</div>
+</div>
+<div class="text-right">
+<div class="font-label-sm text-label-sm text-outline uppercase font-semibold">Economy State</div>
+<div class="font-body-sm text-body-sm font-semibold text-error">Force Buy ($1,900)</div>
+</div>
+</div>
+<div class="mt-2 text-right font-label-sm text-label-sm text-outline flex items-center gap-1 justify-end">
+<span>Map 1 (Haven): Lost 9 — 13</span>
+<span class="material-symbols-outlined text-sm text-outline">cancel</span>
+</div>
+</div>
+</div>
+</div>
+<!-- LOWER TELEMETRY & PREDICTION GRID -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-md items-start">
+<!-- CARD 1: LIVE PLAYER PERFORMANCE LEADERBOARD (7 COLS) -->
+<div class="lg:col-span-7 bg-surface-container-lowest p-space-md rounded-2xl shadow-sm">
+<div class="flex items-center justify-between mb-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary">equalizer</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Live Combat Leaderboard</h3>
+</div>
+<span class="font-label-sm text-label-sm text-outline uppercase">Active Map Stats</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left font-body-sm text-body-sm">
+<thead>
+<tr class="bg-surface-container text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">
+<th class="py-2.5 px-3 rounded-l-lg">Player</th>
+<th class="py-2.5 px-2">Agent</th>
+<th class="py-2.5 px-2 text-center">K / D / A</th>
+<th class="py-2.5 px-2 text-center">ACS</th>
+<th class="py-2.5 px-2">Creds</th>
+<th class="py-2.5 px-3 rounded-r-lg text-right">Ult Bar</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-low font-medium">
+<!-- Team Strike Leader (Highlighted MVP) -->
+<tr class="bg-primary/5 hover:bg-primary/10 transition-colors">
+<td class="py-2.5 px-3">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="font-semibold text-on-surface">EchoStrike</span>
+<span class="font-label-sm text-label-sm bg-primary/20 text-primary px-1 rounded font-bold">MVP</span>
+</div>
+</td>
+<td class="py-2.5 px-2 text-on-surface-variant">Jett</td>
+<td class="py-2.5 px-2 text-center font-mono font-bold text-primary">19 / 8 / 4</td>
+<td class="py-2.5 px-2 text-center font-mono font-bold text-on-surface">294</td>
+<td class="py-2.5 px-2 font-mono text-primary">$4,850</td>
+<td class="py-2.5 px-3 text-right">
+<div class="inline-flex items-center gap-1 font-label-sm text-label-sm font-bold text-primary">
+<span>READY</span>
+<span class="w-2 h-2 rounded-full bg-primary animate-ping"></span>
+</div>
+</td>
+</tr>
+<!-- Strike Player 2 -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-2.5 px-3">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="text-on-surface">ViperX</span>
+</div>
+</td>
+<td class="py-2.5 px-2 text-on-surface-variant">Viper</td>
+<td class="py-2.5 px-2 text-center font-mono">14 / 10 / 9</td>
+<td class="py-2.5 px-2 text-center font-mono">212</td>
+<td class="py-2.5 px-2 font-mono">$3,100</td>
+<td class="py-2.5 px-3 text-right font-mono text-outline">6/8</td>
+</tr>
+<!-- Phantom Guard Leader -->
+<tr class="bg-secondary-container/10 hover:bg-secondary-container/20 transition-colors">
+<td class="py-2.5 px-3">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-semibold text-on-surface">NovaKev</span>
+</div>
+</td>
+<td class="py-2.5 px-2 text-on-surface-variant">Sova</td>
+<td class="py-2.5 px-2 text-center font-mono font-bold text-secondary">16 / 11 / 2</td>
+<td class="py-2.5 px-2 text-center font-mono font-bold text-on-surface">248</td>
+<td class="py-2.5 px-2 font-mono text-error">$1,900</td>
+<td class="py-2.5 px-3 text-right">
+<div class="inline-flex items-center gap-1 font-label-sm text-label-sm font-bold text-secondary">
+<span>READY</span>
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+</div>
+</td>
+</tr>
+<!-- Phantom Player 2 -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-2.5 px-3">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="text-on-surface">ApexWraith</span>
+</div>
+</td>
+<td class="py-2.5 px-2 text-on-surface-variant">Omen</td>
+<td class="py-2.5 px-2 text-center font-mono">13 / 12 / 8</td>
+<td class="py-2.5 px-2 text-center font-mono">198</td>
+<td class="py-2.5 px-2 font-mono">$2,400</td>
+<td class="py-2.5 px-3 text-right font-mono text-outline">5/7</td>
+</tr>
+<!-- Strike Player 3 -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-2.5 px-3">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="text-on-surface">Zephyr9</span>
+</div>
+</td>
+<td class="py-2.5 px-2 text-on-surface-variant">Killjoy</td>
+<td class="py-2.5 px-2 text-center font-mono">11 / 9 / 6</td>
+<td class="py-2.5 px-2 text-center font-mono">175</td>
+<td class="py-2.5 px-2 font-mono">$3,850</td>
+<td class="py-2.5 px-3 text-right font-mono text-outline">7/8</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Telemetry Infographic Strip -->
+<div class="mt-space-md grid grid-cols-3 gap-space-xs p-space-sm bg-surface-container-low rounded-xl">
+<div class="text-center">
+<span class="font-label-sm text-label-sm text-outline uppercase">First Bloods</span>
+<div class="font-headline-sm text-headline-sm font-bold text-on-surface mt-0.5">
+<span class="text-primary">11</span> vs <span class="text-secondary">7</span>
+</div>
+</div>
+<div class="text-center">
+<span class="font-label-sm text-label-sm text-outline uppercase">Spike Plants</span>
+<div class="font-headline-sm text-headline-sm font-bold text-on-surface mt-0.5">
+<span class="text-primary">8</span> vs <span class="text-secondary">6</span>
+</div>
+</div>
+<div class="text-center">
+<span class="font-label-sm text-label-sm text-outline uppercase">Clutch Rate</span>
+<div class="font-headline-sm text-headline-sm font-bold text-primary mt-0.5">67% (Strike)</div>
+</div>
+</div>
+</div>
+<!-- RIGHT COLUMN: PREDICTION & LOGS (5 COLS) -->
+<div class="lg:col-span-5 flex flex-col gap-space-md">
+<!-- CARD 2: INTERACTIVE MATCH BETTING & $BRKT PREDICTION -->
+<div class="bg-surface-container-lowest p-space-md rounded-2xl shadow-sm relative overflow-hidden">
+<div class="flex items-center justify-between mb-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-tertiary">toll</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Match Prediction &amp; Odds</h3>
+</div>
+<span class="bg-surface-container-low text-tertiary font-label-sm text-label-sm px-2 py-0.5 rounded font-mono font-bold">1,250 BKT Avail.</span>
+</div>
+<!-- Odds Multipliers -->
+<div class="grid grid-cols-2 gap-space-sm mb-space-sm">
+<button class="flex flex-col p-space-sm rounded-xl bg-primary/10 hover:bg-primary/20 text-left transition-all">
+<span class="font-label-sm text-label-sm text-primary font-bold">TEAM STRIKE</span>
+<span class="font-headline-md text-headline-md font-bold text-primary mt-1">1.65x</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Implied Win: 60.6%</span>
+</button>
+<button class="flex flex-col p-space-sm rounded-xl bg-surface-container-low hover:bg-surface-container text-left transition-all">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-bold">PHANTOM GUARD</span>
+<span class="font-headline-md text-headline-md font-bold text-on-surface mt-1">2.30x</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Implied Win: 39.4%</span>
+</button>
+</div>
+<!-- Stake Quick Buttons -->
+<div class="flex items-center gap-2 mb-space-sm">
+<button class="flex-1 py-1.5 bg-surface-container hover:bg-surface-container-high rounded-lg font-label-sm text-label-sm font-semibold text-on-surface transition-colors">
+              +50 BKT
+            </button>
+<button class="flex-1 py-1.5 bg-surface-container hover:bg-surface-container-high rounded-lg font-label-sm text-label-sm font-semibold text-on-surface transition-colors">
+              +100 BKT
+            </button>
+<button class="flex-1 py-1.5 bg-primary text-on-primary hover:bg-primary-container rounded-lg font-label-sm text-label-sm font-bold shadow-xs transition-colors">
+              Stake 150 BKT
+            </button>
+</div>
+<!-- Active Stake Status Box -->
+<div class="bg-surface-container-low p-space-sm rounded-xl mb-space-xs">
+<div class="flex items-center justify-between text-on-surface font-body-sm text-body-sm">
+<span class="flex items-center gap-1 font-medium">
+<span class="material-symbols-outlined text-sm text-primary">verified</span>
+                Active Position
+              </span>
+<span class="font-mono font-bold text-primary">150 $BRKT on Strike</span>
+</div>
+<div class="flex items-center justify-between mt-1 text-on-surface-variant font-label-sm text-label-sm">
+<span>Potential Return</span>
+<span class="font-mono font-bold text-on-surface">247.5 $BRKT (+97.5)</span>
+</div>
+</div>
+<div class="flex items-center gap-1.5 text-outline font-label-sm text-label-sm mt-2">
+<span class="material-symbols-outlined text-xs text-tertiary">card_giftcard</span>
+<span>Reach 250 $BRKT earned to unlock 1 Free Qualifier Pass.</span>
+</div>
+</div>
+<!-- CARD 3: LIVE ROUND KILLFEED & HIGHLIGHTS -->
+<div class="bg-surface-container-lowest p-space-md rounded-2xl shadow-sm">
+<div class="flex items-center justify-between mb-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-error">dynamic_feed</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Live Match Feed</h3>
+</div>
+<span class="font-label-sm text-label-sm text-primary font-bold flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-ping"></span> Real-Time
+            </span>
+</div>
+<div class="flex flex-col gap-2 font-body-sm text-body-sm">
+<!-- Event 1 -->
+<div class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm font-bold text-primary font-mono">R18</span>
+<span class="font-medium text-on-surface">Spike planted on B-Site</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline font-mono">0:24</span>
+</div>
+<!-- Event 2 -->
+<div class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm font-bold text-primary font-mono">R17</span>
+<span class="text-on-surface"><span class="font-bold text-primary">EchoStrike</span> 3K Clutch (Phantom)</span>
+</div>
+<span class="font-label-sm text-label-sm text-primary font-bold font-mono">ROUND WIN</span>
+</div>
+<!-- Event 3 -->
+<div class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm font-bold text-secondary font-mono">R16</span>
+<span class="text-on-surface"><span class="font-bold text-secondary">NovaKev</span> Operator pick on Mid Arch</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary font-bold font-mono">ROUND WIN</span>
+</div>
+<!-- Event 4 -->
+<div class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm font-bold text-outline font-mono">R15</span>
+<span class="text-on-surface-variant">Tactical Timeout called by Phantom Guard</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline font-mono">60s</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div></main>
+<!-- Footer -->
+<footer class="w-full bg-surface-container-lowest border-t border-outline-variant/30 py-space-xl">
+<div class="max-w-7xl mx-auto px-gutter flex flex-col md:flex-row items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-xs">
+<div class="w-7 h-7 rounded-lg bg-surface-container-low border border-outline-variant/40 flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-primary text-[16px]">account_tree</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-on-surface uppercase tracking-wider font-semibold">Bracket<span class="text-primary">Maker</span> Core</span>
+<span class="font-body-sm text-body-sm text-outline ml-space-xs">© 2025 Real-Time Tournament Operations.</span>
+</div>
+<div class="flex items-center gap-space-md">
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface font-medium transition-colors" data-path="tournaments" href="#">Tournaments</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface font-medium transition-colors" data-path="brackets" href="#">Brackets</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface font-medium transition-colors" data-path="live-match-scoreboard" href="#">Live Scoreboard</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface font-medium transition-colors" data-path="tournament-registration" href="#">Registration</a>
+<span class="inline-flex items-center gap-1.5 font-label-sm text-label-sm text-primary uppercase tracking-wider bg-surface-container-low border border-outline-variant/40 px-2.5 py-1 rounded-full font-semibold shadow-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>Online Grid
+        </span>
+</div>
+</div>
+</footer>
+</body></html>
