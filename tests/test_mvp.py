@@ -56,7 +56,7 @@ class BracketmakerTests(unittest.TestCase):
                                 json={"tournament_id": bracket["id"], "action": action})
 
     def test_seeding_and_byes(self):
-        cases = ((3, 1), (5, 3), (6, 2), (7, 1), (8, 0), (10, 6), (128, 0), (1025, 1023))
+        cases = ((3, 1), (4, 0), (5, 3), (6, 2), (7, 1), (8, 0), (10, 6), (16, 0), (128, 0), (1025, 1023))
         for count, expected in cases:
             with self.subTest(participants=count):
                 bracket = self.create(count)
@@ -184,7 +184,7 @@ class BracketmakerTests(unittest.TestCase):
         provider = {"access_token": "fake-access", "refresh_token": "fake-refresh", "expires_in": 3600,
                     "user": {"id": str(self.account.id), "email": "organizer@bracketmaker.invalid"}}
         valid = httpx.Response(200, json=provider)
-        with patch("api.routers.auth.auth_request", return_value=valid) as request:
+        with patch("api.services.account_service.auth_request", return_value=valid) as request:
             response = self.client.post("/api/auth/login", json={"username": "Organizer", "password": "demo-password"})
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json()["account"]["username"], "organizer")
@@ -209,7 +209,7 @@ class BracketmakerTests(unittest.TestCase):
                                       "refresh_token": "fake-refresh", "expires_in": 3600}),
             httpx.Response(422, json={"error_code": "email_exists"}),
         ]
-        with patch("api.routers.auth.auth_request", side_effect=replies) as provider:
+        with patch("api.services.account_service.auth_request", side_effect=replies) as provider:
             response = self.client.post("/api/auth/signup", json=request_data)
             self.assertEqual(response.status_code, 201)
             self.assertEqual(response.json()["account"], {
@@ -232,7 +232,7 @@ class BracketmakerTests(unittest.TestCase):
         url = avatar_url(account.id)
         provider_user = {"id": str(account.id), "email": "nuevo@bracketmaker.invalid"}
         upstream = [httpx.Response(200, json=provider_user), httpx.Response(422, json={"error_code": "email_exists"})]
-        with patch("api.routers.auth.auth_request", side_effect=upstream) as provider:
+        with patch("api.services.account_service.auth_request", side_effect=upstream) as provider:
             result = self.client.patch(route, json={"username": "Nuevo"})
             self.assertEqual(result.json()["account"]["username"], "nuevo")
             self.assertEqual(result.json()["account"]["avatar_url"], url)
@@ -283,6 +283,55 @@ class BracketmakerTests(unittest.TestCase):
             self.assertIn(ready["players"][1], put.call_args.kwargs["json"]["fields"]["summary"])
             self.assertTrue(put.call_args.args[0].endswith("/DEMO-2"))
             self.assertEqual(post.call_count, 2)
+
+    def test_hosted_jira_auto_sync_only_accepts_configured_organizers(self):
+        self.config.vercel = True
+        self.config.jira_auto_sync = True
+        permitted = self.account
+        with patch("api.services.jira_service.send_issue", return_value=("created", "KAN-101", None)) as jira:
+            self.assertFalse(self.create(3)["jira_auto_sync"])
+            self.config.jira_auto_sync_owner_ids = [permitted.id]
+            self.account = Account(id=uuid4(), username="visitor")
+            self.assertFalse(self.create(3)["jira_auto_sync"])
+            jira.assert_not_called()
+            self.account = permitted
+            self.assertTrue(self.create(3)["jira_auto_sync"])
+            jira.assert_called_once()
+
+    def test_mcp_lists_tools_and_uses_the_same_rules_as_rest(self):
+        stored = self.create(6)
+        rest = self.run_agent(stored).json()
+        with TestClient(app, base_url="http://127.0.0.1:8000") as mcp_client:
+            headers = {"Accept": "application/json, text/event-stream"}
+
+            def rpc(method, params=None):
+                response = mcp_client.post("/api/mcp", headers=headers, json={
+                    "jsonrpc": "2.0", "id": 1, "method": method, "params": params or {},
+                })
+                self.assertEqual(response.status_code, 200, response.text)
+                return response.json()["result"]
+
+            handshake = rpc("initialize", {
+                "protocolVersion": "2025-11-25", "capabilities": {},
+                "clientInfo": {"name": "rubric-test", "version": "1.0"},
+            })
+            self.assertEqual(handshake["serverInfo"]["name"], "Bracketmaker")
+            headers["Mcp-Protocol-Version"] = handshake["protocolVersion"]
+            tools = rpc("tools/list")["tools"]
+            self.assertEqual({tool["name"] for tool in tools}, {
+                "auditar_llave", "previsualizar_jira", "simular_llave",
+            })
+            self.assertTrue(all(tool["annotations"]["readOnlyHint"] for tool in tools))
+            preview = rpc("tools/call", {
+                "name": "previsualizar_jira", "arguments": {"tournament_id": stored["id"]},
+            })
+            self.assertEqual(preview["structuredContent"], rest)
+            simulated = rpc("tools/call", {
+                "name": "simular_llave", "arguments": {"name": "Demo", "participants": ["A", "B", "C", "D", "E", "F"]},
+            })["structuredContent"]
+            self.assertEqual(simulated["agent_trace"][0]["outcome"]["byes"], 2)
+            self.assertEqual(len(simulated["issues"]), 2)
+        self.assertEqual(len(self.client.get("/api/tournaments").json()), 1)
 
     def test_rules_apply_on_each_request(self):
         bracket = self.create(6)

@@ -1,122 +1,78 @@
-from uuid import UUID, uuid4
+from uuid import UUID
 
-from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException
+from fastapi import APIRouter, BackgroundTasks, Depends
 
 from api.core.auth import optional_account, require_account, same_origin
-from api.core.database import find_match, store
-from api.models.schemas import (Account, BracketResponse, StoredBracket,
-                                TournamentCreate, TournamentPublish, WinnerRequest)
-from api.services.agent_service import create_bracket, schedule_auto_sync
-from api.services.bracket_engine import advance_winners, mark_jira_changed
-from api.services.tournament_access import public_view, require_owner
+from api.core.database import store
+from api.models.schemas import Account, BracketResponse, TournamentCreate, TournamentPublish, WinnerRequest
+from api.services.agent_service import schedule_auto_sync
+from api.services.tournament_access import public_view
+from api.services.tournament_service import (change_registration, create_tournament, publish_tournament,
+                                             set_winner, start_tournament)
 
 router = APIRouter(prefix="/tournaments", tags=["Torneos"])
+signed_in = {401: {"description": "Se requiere una sesión."}}
+conflict = {**signed_in, 409: {"description": "El estado del torneo impide la operación o cambió durante la solicitud."}}
+owner_only = {**conflict, 403: {"description": "Solo el organizador puede realizar esta acción."}}
 
 
-@router.post("", response_model=BracketResponse, status_code=201, dependencies=[Depends(same_origin)])
+@router.post("", response_model=BracketResponse, status_code=201, dependencies=[Depends(same_origin)],
+             responses=signed_in, summary="Crear y sortear una llave")
 def create(payload: TournamentCreate, tasks: BackgroundTasks, account: Account = Depends(require_account)):
-    bracket = create_bracket(payload)
-    bracket.owner_id = account.id
+    """Crea un torneo ya iniciado y asigna los BYEs en función de los jugadores distintos."""
     db = store()
-    db.save(bracket)
+    bracket = create_tournament(db, payload, account)
     schedule_auto_sync(tasks, db, bracket)
     return public_view(bracket, account)
 
 
-@router.post("/publish", response_model=BracketResponse, status_code=201, dependencies=[Depends(same_origin)])
+@router.post("/publish", response_model=BracketResponse, status_code=201, dependencies=[Depends(same_origin)],
+             responses=signed_in, summary="Publicar inscripciones")
 def publish(payload: TournamentPublish, account: Account = Depends(require_account)):
-    bracket = StoredBracket(id=uuid4(), name=payload.name, owner_id=account.id, capacity=payload.capacity,
-                            status="open", participants=[], size=0, byes=0, matches=[])
-    store().save(bracket)
-    return public_view(bracket, account)
+    return public_view(publish_tournament(store(), payload, account), account)
 
 
-@router.get("", response_model=list[BracketResponse])
+@router.get("", response_model=list[BracketResponse], summary="Listar torneos públicos")
 def list_tournaments():
     return [public_view(bracket, None) for bracket in store().list()]
 
 
-@router.get("/{tournament_id}", response_model=BracketResponse)
+@router.get("/{tournament_id}", response_model=BracketResponse, summary="Consultar un torneo o su llave",
+            responses={404: {"description": "No se encontró el torneo."}})
 def detail(tournament_id: UUID, account: Account | None = Depends(optional_account)):
     bracket, _ = store().get(tournament_id)
     return public_view(bracket, account)
 
 
-@router.post("/{tournament_id}/registrations", response_model=BracketResponse, dependencies=[Depends(same_origin)])
+@router.post("/{tournament_id}/registrations", response_model=BracketResponse, dependencies=[Depends(same_origin)],
+             responses=conflict, summary="Inscribir al usuario autenticado")
 def register(tournament_id: UUID, account: Account = Depends(require_account)):
-    db = store()
-    name = account.username
-    for _ in range(5):
-        bracket, revision = db.get(tournament_id)
-        if bracket.status != "open":
-            raise HTTPException(409, "Las inscripciones están cerradas.")
-        if account.id in bracket.registrations:
-            return public_view(bracket, account)
-        if len(bracket.participants) >= bracket.capacity:
-            raise HTTPException(409, "El torneo ya alcanzó su cupo máximo.")
-        if any(player.casefold() == name.casefold() for player in bracket.participants):
-            raise HTTPException(409, "Ese nombre ya figura en las inscripciones de este torneo.")
-        bracket.registrations[account.id] = name
-        bracket.participants.append(name)
-        if db.save(bracket, revision):
-            return public_view(bracket, account)
-    raise HTTPException(409, "Las inscripciones cambiaron. Intenta nuevamente.")
+    return public_view(change_registration(store(), tournament_id, account), account)
 
 
-@router.delete("/{tournament_id}/registrations", response_model=BracketResponse, dependencies=[Depends(same_origin)])
+@router.delete("/{tournament_id}/registrations", response_model=BracketResponse, dependencies=[Depends(same_origin)],
+               responses=conflict, summary="Retirar la inscripción propia")
 def unregister(tournament_id: UUID, account: Account = Depends(require_account)):
-    db = store()
-    for _ in range(5):
-        bracket, revision = db.get(tournament_id)
-        if bracket.status != "open":
-            raise HTTPException(409, "Solo puedes retirar tu inscripción mientras el torneo esté abierto.")
-        name = bracket.registrations.pop(account.id, None)
-        if name is None:
-            return public_view(bracket, account)
-        bracket.participants.remove(name)
-        if db.save(bracket, revision):
-            return public_view(bracket, account)
-    raise HTTPException(409, "Las inscripciones cambiaron. Intenta nuevamente.")
+    return public_view(change_registration(store(), tournament_id, account, withdraw=True), account)
 
 
-@router.post("/{tournament_id}/start", response_model=BracketResponse, dependencies=[Depends(same_origin)])
+@router.post("/{tournament_id}/start", response_model=BracketResponse, dependencies=[Depends(same_origin)],
+             responses=owner_only, summary="Cerrar el registro y generar la llave")
 def start(tournament_id: UUID, tasks: BackgroundTasks, account: Account = Depends(require_account)):
+    """Sortea la llave con tres o más inscritos, aunque queden vacantes."""
     db = store()
-    for _ in range(5):
-        bracket, revision = db.get(tournament_id)
-        require_owner(bracket, account)
-        if bracket.status == "started":
-            return public_view(bracket, account)
-        if len(bracket.participants) < 3:
-            raise HTTPException(409, "Se requieren al menos 3 jugadores inscritos para iniciar.")
-        drawn = create_bracket(TournamentCreate(name=bracket.name, participants=bracket.participants))
-        bracket.status = "started"
-        bracket.participants, bracket.size, bracket.byes, bracket.matches = (
-            drawn.participants, drawn.size, drawn.byes, drawn.matches,
-        )
-        if db.save(bracket, revision):
-            schedule_auto_sync(tasks, db, bracket)
-            return public_view(bracket, account)
-    raise HTTPException(409, "Las inscripciones cambiaron. Intenta iniciar nuevamente.")
+    bracket, started_now = start_tournament(db, tournament_id, account)
+    if started_now:
+        schedule_auto_sync(tasks, db, bracket)
+    return public_view(bracket, account)
 
 
 @router.patch("/{tournament_id}/matches/{match_id}/winner", response_model=BracketResponse,
-              dependencies=[Depends(same_origin)])
+              dependencies=[Depends(same_origin)], responses=owner_only, summary="Registrar o corregir un ganador")
 def record_winner(tournament_id: UUID, match_id: str, payload: WinnerRequest, tasks: BackgroundTasks,
                   account: Account = Depends(require_account)):
+    """Propaga el ganador y reabre los partidos que cambien tras una corrección."""
     db = store()
-    bracket, revision = db.get(tournament_id)
-    require_owner(bracket, account)
-    match = find_match(bracket, match_id)
-    if match.status == "completed" and match.winner == payload.winner:
-        schedule_auto_sync(tasks, db, bracket, match.id)
-        return public_view(bracket, account)
-    if match.status not in {"ready", "completed"} or payload.winner not in match.players:
-        raise HTTPException(409, "El partido debe estar listo o completado y el ganador debe ser uno de sus jugadores.")
-    match.winner, match.status = payload.winner, "completed"
-    mark_jira_changed(match)
-    advance_winners(bracket.matches)
-    if not db.save(bracket, revision):
-        raise HTTPException(409, "El torneo cambió. Recarga la llave e intenta nuevamente.")
-    schedule_auto_sync(tasks, db, bracket, match.id)
+    bracket = set_winner(db, tournament_id, match_id, payload.winner, account)
+    schedule_auto_sync(tasks, db, bracket, match_id)
     return public_view(bracket, account)

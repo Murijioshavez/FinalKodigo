@@ -7,7 +7,8 @@ from fastapi import HTTPException
 
 from api.models.schemas import AgentResponse, SkillTrace, StoredBracket
 from api.services.bracket_engine import build_bracket, normalize_participants, seed_participants
-from api.services.jira_service import automatic_sync_enabled, authorize_sync, issue_for, needs_sync, sync_issue
+from api.services.jira_service import automatic_sync_for, authorize_sync, issue_for, needs_sync, sync_issue
+from api.services.tournament_access import organizer_id
 
 SKILLS = Path(__file__).resolve().parents[2] / ".github" / "skills"
 BRACKET = "bracket-architect"
@@ -64,7 +65,7 @@ def sync_automatically(db, tournament_id, match_ids):
 
 
 def schedule_auto_sync(tasks, db, bracket, recorded_match_id=None):
-    if not automatic_sync_enabled():
+    if not automatic_sync_for(organizer_id(bracket)):
         return
     pending = [match.id for match in bracket.matches if needs_sync(
         match, include_completed=match.id == recorded_match_id or bool(match.jira_error),
@@ -74,6 +75,8 @@ def schedule_auto_sync(tasks, db, bracket, recorded_match_id=None):
 
 
 def process_agent(db, request, write_key, bracket):
+    if bracket.status != "started":
+        raise HTTPException(409, "Primero inicia el torneo para generar su llave.")
     rules = load_rules(BRACKET)
     size, expected = build_bracket(bracket.participants)
     actual_openers = [match.players for match in bracket.matches if match.round == 1]

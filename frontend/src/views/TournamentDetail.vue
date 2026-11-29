@@ -3,7 +3,7 @@ import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import AgentBadge from '../components/AgentBadge.vue'
 import BracketTree from '../components/BracketTree.vue'
 import TournamentRegistration from '../components/TournamentRegistration.vue'
-import { getHealth, getTournament, processAgent, registerPlayer, saveWinner, startTournament, unregisterPlayer } from '../services/api'
+import { getTournament, processAgent, registerPlayer, saveWinner, startTournament, unregisterPlayer } from '../services/api'
 
 const props = defineProps({ id: String })
 const bracket = ref(null)
@@ -14,7 +14,7 @@ const trace = ref(null)
 const writeKey = ref('')
 const celebratedMatch = ref(null)
 const announcedWinner = ref('')
-const autoSync = ref(false)
+const autoSync = computed(() => bracket.value?.jira_auto_sync === true)
 const jiraPolling = ref(false)
 const jiraErrors = computed(() => bracket.value?.matches.filter(match => match.jira_error) ?? [])
 let pollTimer
@@ -29,10 +29,9 @@ const issueStates = {
 
 onMounted(async () => {
   try {
-    const [result, health] = await Promise.all([getTournament(props.id), getHealth().catch(() => null)])
+    const result = await getTournament(props.id)
     if (!mounted) return
     bracket.value = result
-    autoSync.value = health?.jira_auto_sync === true
     pollJira()
   }
   catch (failure) { error.value = failure.message }

@@ -1,12 +1,17 @@
 from typing import Annotated, Literal
 from uuid import UUID
 
-from pydantic import BaseModel, Field, SecretStr, StringConstraints
+from pydantic import BaseModel, ConfigDict, Field, SecretStr, StringConstraints
 
 Name = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=80)]
 
 
 class TournamentCreate(BaseModel):
+    model_config = ConfigDict(json_schema_extra={"examples": [
+        {"name": "Copa de seis", "participants": ["Ana", "Bruno", "Carla", "Diego", "Elena", "Fabio"]},
+        {"name": "Copa de ocho", "participants": ["Ana", "Bruno", "Carla", "Diego", "Elena", "Fabio", "Gina", "Hugo"]},
+    ]})
+
     name: Name
     participants: list[Name] = Field(min_length=3)
 
@@ -34,6 +39,7 @@ class BracketResponse(BaseModel):
     status: Literal["open", "started"] = "started"
     capacity: int | None = None
     can_manage: bool = False
+    jira_auto_sync: bool = False
     registered_name: str | None = None
     avatars: dict[str, str] = Field(default_factory=dict)
 
@@ -69,7 +75,9 @@ class WinnerRequest(BaseModel):
 
 class AgentRequest(BaseModel):
     tournament_id: UUID
-    action: Literal["inspect", "preview", "sync"] = "preview"
+    action: Literal["inspect", "preview", "sync"] = Field(
+        default="preview", description="Auditar, preparar propuestas o escribir en Jira con autorización.",
+    )
 
 
 class IssueResult(BaseModel):

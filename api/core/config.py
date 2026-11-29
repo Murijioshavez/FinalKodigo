@@ -22,6 +22,9 @@ class Settings(BaseSettings):
     jira_write_key: SecretStr = SecretStr("")
     jira_issue_type: str = "Task"
     jira_auto_sync: bool = False
+    jira_auto_sync_owner_ids: list[UUID] = []
+    vercel: bool = False
+    mcp_allowed_hosts: list[str] = []
     cors_origins: list[str] = ["http://localhost:5173", "http://127.0.0.1:5173"]
 
 

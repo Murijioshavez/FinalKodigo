@@ -16,7 +16,14 @@ def jira_configured(config):
 
 def automatic_sync_enabled():
     config = settings()
-    return config.jira_auto_sync and jira_configured(config)
+    return (config.jira_auto_sync and jira_configured(config)
+            and (not config.vercel or bool(config.jira_auto_sync_owner_ids)))
+
+
+def automatic_sync_for(owner_id):
+    return automatic_sync_enabled() and (
+        not settings().jira_auto_sync_owner_ids or owner_id in settings().jira_auto_sync_owner_ids
+    )
 
 
 def authorize_sync(supplied: str | None):

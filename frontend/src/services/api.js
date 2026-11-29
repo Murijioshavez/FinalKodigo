@@ -63,7 +63,6 @@ export async function updateAvatar(file) {
 }
 
 export const listTournaments = () => request('/tournaments')
-export const getHealth = () => request('/health')
 export const getTournament = (id) => request(`/tournaments/${id}`)
 export const createTournament = (body) => request('/tournaments', { method: 'POST', body })
 export const publishTournament = (body) => request('/tournaments/publish', { method: 'POST', body })

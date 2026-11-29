@@ -15,3 +15,5 @@ metadata:
 - Usa el torneo, la fase y ambos participantes en el asunto. Agrega la etiqueta configurada, la ronda y el identificador del partido.
 - Usa la prioridad de final, semifinal o fase anterior definida en los metadatos.
 - Devuelve el preview sin contactar a Jira. Reutiliza la clave del issue al corregir jugadores o ganadores, incluso si el partido vuelve a quedar pendiente. Si una creación resulta incierta, requiere revisión antes de volver a intentar.
+
+Consulta [los ejemplos de propuestas y estados](references/propuestas.md) al revisar una traza o preparar una prueba de sincronización. Usa la herramienta MCP `previsualizar_jira` para auditar resultados sin enviar issues.

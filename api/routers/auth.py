@@ -4,73 +4,31 @@ from fastapi import APIRouter, Depends, HTTPException, Path, Request, Response
 from starlette.concurrency import run_in_threadpool
 
 from api.core.auth import (ACCESS_COOKIE, REFRESH_COOKIE, auth_request, clear_session,
-                           optional_account, provider_account, require_account, same_origin, set_session)
+                           optional_account, require_account, same_origin, set_session)
 from api.models.schemas import Account, Credentials, ProfileUpdate
+from api.services.account_service import register_account, rename_account, sign_in
 from api.services.avatars import MAX_UPLOAD, read_avatar, remove_avatar, upload_avatar
 
 router = APIRouter(prefix="/auth", tags=["Autenticación"], dependencies=[Depends(same_origin)])
 
 
-def username_email(username: str) -> str:
-    return f"{username.lower()}@bracketmaker.invalid"
-
-
-def identity_error(result):
-    try:
-        error_code = result.json().get("error_code")
-    except (ValueError, AttributeError):
-        error_code = None
-    if error_code in {"email_exists", "user_already_exists"}:
-        raise HTTPException(409, "Ese nombre de usuario ya está ocupado.")
-    if result.status_code in {401, 403}:
-        raise HTTPException(503, "El servidor no tiene acceso al registro de usuarios en Supabase.")
-
-
-def password_payload(credentials: Credentials):
-    return {
-        "email": username_email(credentials.username),
-        "password": credentials.password.get_secret_value(),
-    }
-
-
-def password_session(payload):
-    return auth_request("POST", "token", params={"grant_type": "password"}, json=payload)
-
-
-@router.post("/signup", status_code=201)
+@router.post("/signup", status_code=201, summary="Crear una cuenta e iniciar su sesión")
 def signup(credentials: Credentials, request: Request, response: Response):
-    payload = password_payload(credentials)
-    if len(payload["password"]) < 8:
-        raise HTTPException(422, "La contraseña debe tener al menos 8 caracteres.")
-    result = auth_request("POST", "admin/users", admin=True, json={**payload, "email_confirm": True})
-    if not result.is_success:
-        identity_error(result)
-        raise HTTPException(422, "No se pudo crear la cuenta. Revisa el usuario y la contraseña.")
+    data = register_account(credentials)
     try:
-        session_result = password_session(payload)
-        if not session_result.is_success:
-            raise HTTPException(503)
-        return {"account": set_session(request, response, session_result.json())}
-    except (HTTPException, ValueError):
+        return {"account": set_session(request, response, data)}
+    except HTTPException:
         raise HTTPException(503, "La cuenta se creó. Intenta iniciar sesión.") from None
 
 
-@router.post("/login")
+@router.post("/login", summary="Iniciar sesión con usuario y contraseña")
 def login(credentials: Credentials, request: Request, response: Response):
-    result = password_session(password_payload(credentials))
-    if not result.is_success:
-        raise HTTPException(401, "Usuario o contraseña incorrectos.")
-    return {"account": set_session(request, response, result.json())}
+    return {"account": set_session(request, response, sign_in(credentials))}
 
 
-@router.patch("/profile")
+@router.patch("/profile", summary="Actualizar el usuario de la cuenta autenticada")
 def update_profile(profile: ProfileUpdate, account: Account = Depends(require_account)):
-    result = auth_request("PUT", f"admin/users/{account.id}", admin=True,
-                          json={"email": username_email(profile.username), "email_confirm": True})
-    if not result.is_success:
-        identity_error(result)
-        raise HTTPException(422, "No se pudo actualizar el nombre de usuario.")
-    return {"account": provider_account(result.json())}
+    return {"account": rename_account(profile, account)}
 
 
 @router.put("/profile/avatar")
